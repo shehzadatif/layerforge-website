@@ -62,6 +62,7 @@ type Props = {
 };
 
 const productPhotos: Record<string, string> = {
+  "Ceramic coffee mugs": "/images/sublimation/ceramic-coffee-mug.webp",
   "Custom decals": "/images/catalogue/decals/custom-decals.webp",
   Tumblers: "/images/catalogue/facebook/layer-forge-custom-tumbler.jpg",
   "Water bottles": "/images/catalogue/facebook/layer-forge-branded-water-bottle.jpg",
@@ -161,7 +162,7 @@ export default function ProductVisual({ name, category }: Props) {
           src={photo}
           alt=""
           loading="lazy"
-          className="h-full w-full object-cover"
+          className={name === "Ceramic coffee mugs" ? "h-full w-full bg-neutral-950 object-contain" : "h-full w-full object-cover"}
         />
       ) : (
         <div className="flex h-full items-center justify-center" aria-hidden="true">

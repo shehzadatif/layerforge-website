@@ -63,6 +63,7 @@ const printingOptions = [
     title: "Sublimation Printing",
     description: "Bright, long-lasting colour on specially coated products. A strong choice for photos, artwork, wraparound designs, and colourful branding.",
     products: ["Ceramic coffee mugs", "Colour-changing mugs", "Coated tumblers", "Mouse pads", "Coasters", "Photo gifts"],
+    image: "/images/sublimation/ceramic-coffee-mug.webp",
     href: "/what-we-make?search=sublimation",
   },
   {
@@ -166,6 +167,14 @@ const printingOptions = [
           <article id={option.id} class="scroll-mt-28 rounded-3xl border border-yellow-200 bg-white p-8 shadow-sm">
             <h3 class="text-3xl font-black text-slate-950">{option.title}</h3>
             <p class="mt-4 leading-7 text-slate-600">{option.description}</p>
+            {option.image && (
+              <img
+                src={option.image}
+                alt="White ceramic coffee mug with the Layer Forge logo"
+                loading="lazy"
+                class="mt-6 h-48 w-full rounded-xl bg-neutral-950 object-contain"
+              />
+            )}
             <ul class="mt-7 flex flex-wrap gap-2" aria-label={`${option.title} products`}>
               {option.products.map((product) => <li class="rounded-full bg-slate-100 px-3 py-1.5 text-sm font-bold text-slate-700">{product}</li>)}
             </ul>
