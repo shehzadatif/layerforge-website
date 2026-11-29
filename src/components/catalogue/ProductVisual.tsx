@@ -62,6 +62,7 @@ type Props = {
 };
 
 const productPhotos: Record<string, string> = {
+  "Custom decals": "/images/catalogue/decals/custom-decals.webp",
   Tumblers: "/images/catalogue/facebook/layer-forge-custom-tumbler.jpg",
   "Water bottles": "/images/catalogue/facebook/layer-forge-branded-water-bottle.jpg",
   "Thermos bottles": "/images/catalogue/facebook/layer-forge-engraved-bottle.jpg",
