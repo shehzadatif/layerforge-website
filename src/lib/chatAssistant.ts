@@ -31,6 +31,11 @@ export interface ChatResponse {
   matchedItem?: string;
 }
 
+const priceListAction: ChatAction = {
+  label: "View the service & price list",
+  href: "/pricing",
+};
+
 export const CHAT_TOPICS: ChatTopic[] = [
   {
     id: "drawing-printing",
@@ -40,6 +45,7 @@ export const CHAT_TOPICS: ChatTopic[] = [
     actions: [
       { label: "Get a drawing print quote", href: drawingPrintingQuoteHref },
       { label: "See drawing printing details", href: drawingPrintingHref },
+      priceListAction,
     ],
   },
   {
@@ -113,12 +119,16 @@ export const CHAT_TOPICS: ChatTopic[] = [
   {
     id: "pricing",
     title: "Pricing & quotes",
-    summary: "How custom project pricing works",
+    summary: "See prices, extra charges and quotes",
     keywords: [
       "price",
       "prices",
       "pricing",
       "cost",
+      "costs",
+      "rate",
+      "rates",
+      "price list",
       "how much",
       "quote",
       "estimate",
@@ -141,11 +151,11 @@ export const CHAT_TOPICS: ChatTopic[] = [
     answer:
       "A custom quote considers the product, quantity, customization area, artwork readiness, finish, and deadline. Any extra work—such as image cleanup, artwork changes, special setup, individual names, or rush service—is identified separately before you approve the order. Quantity pricing is based on the final item and design.",
     actions: [
+      priceListAction,
       {
         label: "Start a branding project",
         href: "/quote/custom-branding-printing",
       },
-      { label: "View the service & price list", href: "/pricing" },
     ],
   },
   {
@@ -705,9 +715,27 @@ export function answerSiteQuestion(
   }
 
   const directTopic = findChatTopic(question);
+  const pricingTopic = getChatTopic("pricing");
+  const asksAboutPricing = pricingTopic?.keywords.some((keyword) =>
+    includesKeyword(normalizedQuestion, keyword),
+  );
 
-  if (directTopic?.id === "decals" || directTopic?.id === "drawing-printing") {
+  if (directTopic?.id === "drawing-printing") {
     return { text: directTopic.answer, actions: directTopic.actions };
+  }
+
+  if (directTopic?.id === "decals" || asksAboutPricing) {
+    const topic = !directTopic || directTopic.id === "greeting" ? pricingTopic : directTopic;
+
+    if (topic) {
+      const actions = topic.actions ?? [];
+      return {
+        text: topic.answer,
+        actions: asksAboutPricing && !actions.some(({ href }) => href === priceListAction.href)
+          ? [priceListAction, ...actions]
+          : actions,
+      };
+    }
   }
 
   const itemTokens = questionTokens(question);

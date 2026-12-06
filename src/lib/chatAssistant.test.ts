@@ -143,7 +143,15 @@ describe("chat assistant topic matching", () => {
 
     expect(response.text).toContain("Any extra work");
     expect(response.matchedItem).toBeUndefined();
+    expect(response.actions?.[0]?.href).toBe("/pricing");
   });
+
+  it.each(["Can I see your price list?", "How much are car decals?", "What are the rates for mugs?"])(
+    "links directly to the price list for pricing questions: %s",
+    (question) => {
+      expect(answerSiteQuestion(question, catalogue).actions?.[0]?.href).toBe("/pricing");
+    },
+  );
 
   it("explains the available printing methods", () => {
     const response = answerSiteQuestion("What is the difference between DTF and DTG?", catalogue);
@@ -170,6 +178,7 @@ describe("chat assistant topic matching", () => {
         "/quote/custom-branding-printing?item=ARCH%20D%20drawing%20printing",
       );
       expect(response.actions?.[1]?.href).toBe("/architectural-drawing-printing");
+      expect(response.actions?.[2]?.href).toBe("/pricing");
     },
   );
 
