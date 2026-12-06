@@ -138,7 +138,7 @@ export const CHAT_TOPICS: ChatTopic[] = [
         label: "Start a branding project",
         href: "/quote/custom-branding-printing",
       },
-      { label: "Search products first", href: "/what-we-make" },
+      { label: "View the service & price list", href: "/pricing" },
     ],
   },
   {
