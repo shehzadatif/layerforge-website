@@ -1,4 +1,8 @@
-import { drawingPrintingDescription, drawingPrintingQuoteHref } from "./drawingPrinting";
+import {
+  drawingPrintingHref,
+  drawingPrintingQuoteHref,
+  drawingPrintingSheetRates,
+} from "./drawingPrinting";
 
 export interface ChatAction {
   label: string;
@@ -31,9 +35,12 @@ export const CHAT_TOPICS: ChatTopic[] = [
   {
     id: "drawing-printing",
     title: "ARCH D drawing printing",
-    keywords: ["arch d", "archd", "24x36", "24 x 36", "blueprint", "blueprints", "drawing printing", "print drawings", "print plans", "floor plan", "floor plans", "construction plans", "plan printing", "architectural drawings", "large format printing"],
-    answer: `Yes, we offer ARCH D drawing printing. ${drawingPrintingDescription} Send your PDF and let us know how many copies you need and whether there are any scale requirements.`,
-    actions: [{ label: "Get a drawing print quote", href: drawingPrintingQuoteHref }],
+    keywords: ["arch d", "archd", "24x36", "24 x 36", "24 36", "blueprint", "blueprints", "drawing printing", "print drawings", "print plans", "floor plan", "floor plans", "construction plans", "site plan", "site plans", "plan printing", "architectural drawings", "large format printing"],
+    answer: `We print blueprints and plans on 24 × 36 inch sheets (ARCH D) in Surrey, BC. It’s ${drawingPrintingSheetRates.blackAndWhite} in black and white or ${drawingPrintingSheetRates.colour} in colour, in CAD before applicable taxes. Smaller sizes and plan sets of 10 or more sheets are quoted per order. Send your PDF with the number of copies and any scale requirements. Same-day pickup is available on most orders.`,
+    actions: [
+      { label: "Get a drawing print quote", href: drawingPrintingQuoteHref },
+      { label: "See drawing printing details", href: drawingPrintingHref },
+    ],
   },
   {
     id: "greeting",
@@ -449,6 +456,7 @@ export const CHAT_MORE_TOPIC_IDS = [
   "process",
   "business",
   "decals",
+  "drawing-printing",
   "supplied",
 ] as const;
 
@@ -475,11 +483,13 @@ export function findChatTopic(question: string): ChatTopic | null {
 
   let bestTopic: ChatTopic | null = null;
   let bestScore = 0;
+  let drawingTopic: ChatTopic | null = null;
 
   for (const topic of CHAT_TOPICS) {
     for (const keyword of topic.keywords) {
       if (!includesKeyword(normalizedQuestion, keyword)) continue;
 
+      if (topic.id === "drawing-printing") drawingTopic = topic;
       const score = normalizeChatQuestion(keyword).split(" ").length;
 
       if (score > bestScore) {
@@ -489,7 +499,7 @@ export function findChatTopic(question: string): ChatTopic | null {
     }
   }
 
-  return bestTopic;
+  return bestTopic?.id === "pricing" && drawingTopic ? drawingTopic : bestTopic;
 }
 
 export function getChatTopic(id: string): ChatTopic | null {
