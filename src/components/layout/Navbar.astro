@@ -19,7 +19,7 @@ const serviceLinks = [
   { href: "/custom-branding-printing#dtf-printing", label: "DTF Printing", description: "Full-colour transfers for apparel" },
   { href: "/custom-branding-printing#dtg-printing", label: "DTG Printing", description: "Direct printing on suitable garments" },
 ];
-const servicePaths = ["/custom-branding-printing", "/custom-apparel", "/3d-printing", "/laser-engraving"];
+const servicePaths = ["/custom-branding-printing", "/custom-apparel", "/3d-printing", "/laser-engraving", drawingPrintingHref];
 const servicesActive = servicePaths.some((href) => isActive(href));
 const linkClass = (href: string) => `transition hover:text-yellow-400 ${isActive(href) ? "font-semibold text-yellow-400" : "text-white"}`;
 ---

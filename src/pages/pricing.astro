@@ -1,6 +1,6 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
-import { drawingPrintingQuoteHref } from "../lib/drawingPrinting";
+import { drawingPrintingHref, drawingPrintingPrices } from "../lib/drawingPrinting";
 
 const sections = [
   {
@@ -115,14 +115,9 @@ const sections = [
   {
     id: "drawing-printing",
     title: "Architectural drawing printing",
-    rows: [
-      ["ARCH D, 24 × 36 in, black and white", "$5 per sheet"],
-      ["ARCH D, 24 × 36 in, colour", "$15 per sheet"],
-      ["Full plan sets, 10 or more sheets", "Quote per order"],
-      ["Smaller sizes, A4, A3 or 11 × 17 in", "Quote per order"],
-    ],
+    rows: drawingPrintingPrices,
     note: "Send a PDF of your blueprints, site plans or CAD drawings. We print on 20 lb bond paper. Same-day pickup is available on most orders.",
-    href: drawingPrintingQuoteHref,
+    href: drawingPrintingHref,
   },
 ];
 ---
@@ -166,7 +161,7 @@ const sections = [
             </tbody>
           </table>
           {note && <p class="mt-2 text-sm leading-6 text-slate-600">{note}</p>}
-          {href && <a href={href} class="mt-2 inline-block font-semibold text-slate-950 underline decoration-yellow-500 decoration-2 underline-offset-4">Get a drawing print quote</a>}
+          {href && <a href={href} class="mt-2 inline-block font-semibold text-slate-950 underline decoration-yellow-500 decoration-2 underline-offset-4">Drawing print details and quotes</a>}
         </section>
       ))}
     </div>

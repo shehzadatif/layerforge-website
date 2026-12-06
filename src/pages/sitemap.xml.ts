@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { supabaseAdmin } from "../lib/supabaseAdmin";
+import { drawingPrintingHref } from "../lib/drawingPrinting";
 
 export const prerender = false;
 
@@ -10,6 +11,8 @@ const routes = [
   "/3d-printing",
   "/laser-engraving",
   "/custom-branding-printing",
+  drawingPrintingHref,
+  "/pricing",
   "/shop",
   "/gallery",
   "/solutions",
