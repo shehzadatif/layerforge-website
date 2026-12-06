@@ -153,6 +153,25 @@ describe("chat assistant topic matching", () => {
     },
   );
 
+  it.each([
+    ["How much does a mug cost?", ["$10 each", "$8 each"], []],
+    ["How much for 50 ceramic mugs?", ["50 or more: $8 each"], []],
+    ["What's the price of a T-shirt?", ["front print: $20 each", "front and back print: $25 each"], ["$18 each"]],
+    ["What does a T-shirt front and back cost?", ["$25 each"], ["$20 each"]],
+    ["How much for a travel mug?", ["Travel mug: Quote per order"], ["$10 each"]],
+    ["How much for a colour-changing mug?", [], ["$10 each", "Travel mug"]],
+    ["What's the price of a mousepad?", ["$10 each", "$7 each"], []],
+    ["How much is an 8x10 canvas print?", ["$24.99"], ["$29.99"]],
+    ["How much are small custom decals?", ["From $5"], ["From $10"]],
+    ["What's the fee for UV-DTF image correction?", ["+$15"], ["$65"]],
+  ])("uses published prices and keeps the price list link: %s", (question, expected, excluded) => {
+    const response = answerSiteQuestion(question, catalogue);
+
+    for (const value of expected) expect(response.text).toContain(value);
+    for (const value of excluded) expect(response.text).not.toContain(value);
+    expect(response.actions?.[0]?.href).toBe("/pricing");
+  });
+
   it("explains the available printing methods", () => {
     const response = answerSiteQuestion("What is the difference between DTF and DTG?", catalogue);
 
