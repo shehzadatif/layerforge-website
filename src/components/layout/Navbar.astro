@@ -1,5 +1,6 @@
 ---
 import CartBadge from "./CartBadge";
+import { drawingPrintingHref, drawingPrintingName } from "../../lib/drawingPrinting";
 
 const pathname = Astro.url.pathname;
 const isActive = (href: string) => href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -14,6 +15,7 @@ const serviceLinks = [
   { href: "/custom-branding-printing#uv-printing", label: "UV Printing", description: "Full colour directly on suitable products" },
   { href: "/custom-branding-printing#sublimation-printing", label: "Sublimation Printing", description: "Mugs, drinkware, photos and gifts" },
   { href: "/custom-branding-printing#inkjet-printing", label: "Inkjet Printing", description: "Stickers, labels, decals and paper pieces" },
+  { href: drawingPrintingHref, label: drawingPrintingName, description: "24 × 36 inch plans and blueprints" },
   { href: "/custom-branding-printing#dtf-printing", label: "DTF Printing", description: "Full-colour transfers for apparel" },
   { href: "/custom-branding-printing#dtg-printing", label: "DTG Printing", description: "Direct printing on suitable garments" },
 ];

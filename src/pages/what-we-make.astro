@@ -1,12 +1,14 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
 import ProductVisual from "../components/catalogue/ProductVisual";
+import { drawingPrintingDescription, drawingPrintingName } from "../lib/drawingPrinting";
 
 const categories = [
   { id: "all", label: "All items" },
   { id: "drinkware", label: "Cups & drinkware" },
   { id: "apparel", label: "Clothing & bags" },
   { id: "home-office", label: "Home & office" },
+  { id: "plans", label: "Plans & drawings" },
   { id: "boxes", label: "Boxes & packaging" },
   { id: "signs", label: "Signs & displays" },
   { id: "labels", label: "Stickers, labels & decals" },
@@ -16,6 +18,7 @@ const categories = [
 ] as const;
 
 const items = [
+  { category: "plans", name: drawingPrintingName, detail: drawingPrintingDescription, terms: "arch-d archd blueprint blueprints plotting plotter large format 24x36 24 x 36 pdf architectural construction floor plan technical engineering" },
   { category: "drinkware", name: "Tumblers", detail: "Add a logo, name, photo, or full-colour design.", terms: "cup stainless insulated sublimation coated" },
   { category: "drinkware", name: "Insulated cups", detail: "Straight or tapered cups for work, gifts, and events.", terms: "rambler ramblers yeti style cup" },
   { category: "drinkware", name: "Handled travel mugs", detail: "Large insulated mugs with handles and lids.", terms: "yeti style mugs rambler ramblers travel cup" },
@@ -176,6 +179,7 @@ const projectTypes: Record<string, string> = {
   apparel: "apparel",
   drinkware: "drinkware-gifts",
   "home-office": "custom-item",
+  plans: "custom-item",
   boxes: "custom-item",
   signs: "custom-item",
   labels: "labels-promotions",

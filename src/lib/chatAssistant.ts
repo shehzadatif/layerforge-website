@@ -1,3 +1,5 @@
+import { drawingPrintingDescription, drawingPrintingQuoteHref } from "./drawingPrinting";
+
 export interface ChatAction {
   label: string;
   href: string;
@@ -26,6 +28,13 @@ export interface ChatResponse {
 }
 
 export const CHAT_TOPICS: ChatTopic[] = [
+  {
+    id: "drawing-printing",
+    title: "ARCH D drawing printing",
+    keywords: ["arch d", "archd", "24x36", "24 x 36", "blueprint", "blueprints", "drawing printing", "print drawings", "print plans", "floor plan", "floor plans", "construction plans", "plan printing", "architectural drawings", "large format printing"],
+    answer: `Yes, we offer ARCH D drawing printing. ${drawingPrintingDescription} Send your PDF and let us know how many copies you need and whether there are any scale requirements.`,
+    actions: [{ label: "Get a drawing print quote", href: drawingPrintingQuoteHref }],
+  },
   {
     id: "greeting",
     title: "Hello",
@@ -687,7 +696,7 @@ export function answerSiteQuestion(
 
   const directTopic = findChatTopic(question);
 
-  if (directTopic?.id === "decals") {
+  if (directTopic?.id === "decals" || directTopic?.id === "drawing-printing") {
     return { text: directTopic.answer, actions: directTopic.actions };
   }
 
