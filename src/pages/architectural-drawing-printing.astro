@@ -1,0 +1,52 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import { drawingPrintingPrices, drawingPrintingQuoteHref } from "../lib/drawingPrinting";
+---
+
+<MainLayout
+  title="Architectural Drawing & Blueprint Printing in Surrey, BC | Layer Forge Canada"
+  description="Print ARCH D architectural drawings, blueprints and floor plans in Surrey, BC. 24 × 36 inch sheets are $5 in black and white or $15 in colour. Send your PDF."
+>
+  <section class="bg-slate-950 text-white">
+    <div class="mx-auto max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
+      <h1 class="max-w-3xl text-4xl font-black tracking-tight sm:text-5xl">Architectural drawing printing in Surrey</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-8 text-slate-200">Get your blueprints, floor plans, site plans and construction drawings printed on 24 × 36 inch ARCH D sheets.</p>
+      <a href={drawingPrintingQuoteHref} class="mt-6 inline-flex rounded-lg bg-yellow-400 px-5 py-3 font-bold text-slate-950 hover:bg-yellow-300">Get a drawing print quote</a>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-5xl space-y-9 px-5 py-8 sm:px-8 sm:py-12">
+    <section aria-labelledby="drawing-prices">
+      <h2 id="drawing-prices" class="border-b-2 border-yellow-400 pb-2 text-2xl font-bold text-slate-950">Drawing print prices</h2>
+      <table aria-labelledby="drawing-prices" class="mt-2 w-full border-collapse text-left text-sm sm:text-base">
+        <thead class="bg-slate-100 text-slate-950">
+          <tr>
+            <th scope="col" class="w-2/3 border border-slate-200 px-3 py-2">Print option</th>
+            <th scope="col" class="border border-slate-200 px-3 py-2">Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          {drawingPrintingPrices.map(([option, price]) => (
+            <tr>
+              <th scope="row" class="border border-slate-200 px-3 py-2 align-top font-normal">{option}</th>
+              <td class="border border-slate-200 px-3 py-2 align-top font-bold">{price}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="mt-2 text-sm leading-6 text-slate-600">Prices are in Canadian dollars. Taxes are extra where applicable. Drawings are printed on 20 lb bond paper.</p>
+    </section>
+
+    <section class="rounded-xl bg-slate-100 p-5 sm:p-6">
+      <h2 class="text-xl font-bold text-slate-950">What to send</h2>
+      <p class="mt-2 leading-7 text-slate-700">Attach a print-ready PDF. Tell us how many copies you need, whether you want black and white or colour, and any scale or deadline requirements.</p>
+      <h2 class="mt-5 text-xl font-bold text-slate-950">Pickup in Surrey, BC</h2>
+      <p class="mt-2 leading-7 text-slate-700">Same-day pickup is available on most drawing orders. Include your deadline so we can confirm timing with your quote.</p>
+    </section>
+
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+      <a href={drawingPrintingQuoteHref} class="rounded-lg bg-yellow-400 px-5 py-3 font-bold text-slate-950 hover:bg-yellow-300">Request a quote</a>
+      <a href="/pricing" class="font-semibold text-slate-950 underline decoration-yellow-500 decoration-2 underline-offset-4">View the full price list</a>
+    </div>
+  </div>
+</MainLayout>

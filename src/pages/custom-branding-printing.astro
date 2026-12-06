@@ -1,6 +1,6 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
-import { drawingPrintingDescription, drawingPrintingName, drawingPrintingQuoteHref } from "../lib/drawingPrinting";
+import { drawingPrintingDescription, drawingPrintingHref, drawingPrintingName } from "../lib/drawingPrinting";
 
 const productGroups = [
   {
@@ -95,8 +95,8 @@ const printingOptions = [
 ---
 
 <MainLayout
-  title="Custom Branding & Printing | Layer Forge Canada"
-  description="Explore custom apparel, drinkware, gifts, labels, stickers, promotional products, and coordinated business branding from Layer Forge Canada."
+  title="Custom Branding & Printing in Surrey, BC | Layer Forge Canada"
+  description="Customize apparel, mugs, tumblers, stickers, labels and business gifts in Surrey, BC. Explore product options and request a quote for your design and quantity."
   image="/images/uv-printing/uv-printing-hero.webp"
 >
   <section class="relative isolate min-h-[680px] overflow-hidden bg-slate-950 text-white">
@@ -200,7 +200,7 @@ const printingOptions = [
         <h2 class="text-3xl font-black tracking-tight text-slate-950">{drawingPrintingName}</h2>
         <p class="mt-4 leading-7 text-slate-700">{drawingPrintingDescription}</p>
         <p class="mt-2 leading-7 text-slate-700">Send your PDF and tell us how many copies you need. Include any scale requirements and your deadline.</p>
-        <a href={drawingPrintingQuoteHref} class="mt-6 inline-flex rounded-xl bg-slate-950 px-6 py-3 font-bold text-white hover:bg-slate-800">Get a drawing print quote</a>
+        <a href={drawingPrintingHref} class="mt-6 inline-flex rounded-xl bg-slate-950 px-6 py-3 font-bold text-white hover:bg-slate-800">See drawing print prices</a>
       </div>
     </div>
   </section>
