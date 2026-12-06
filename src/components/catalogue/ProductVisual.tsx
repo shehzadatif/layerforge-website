@@ -18,6 +18,7 @@ import {
   Disc3,
   Footprints,
   Frame,
+  FileText,
   Gift,
   GraduationCap,
   GlassWater,
@@ -154,7 +155,7 @@ function productIcon(name: string, category: string): LucideIcon {
 
 export default function ProductVisual({ name, category }: Props) {
   const photo = productPhotos[name];
-  const Icon = productIcon(name, category);
+  const Icon = category === "plans" ? FileText : productIcon(name, category);
 
   return (
     <div className="relative mb-5 h-32 overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-yellow-50 via-white to-slate-100">

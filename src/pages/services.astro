@@ -1,5 +1,6 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
+import { drawingPrintingDescription, drawingPrintingHref, drawingPrintingName } from "../lib/drawingPrinting";
 ---
 
 <MainLayout title="Our Services | Layer Forge Canada">
@@ -258,6 +259,11 @@ import MainLayout from "../layouts/MainLayout.astro";
           </div>
 
         </div>
+
+        <p class="mt-6 leading-7 text-slate-600">
+          <a href={drawingPrintingHref} class="font-bold text-slate-950 underline decoration-yellow-500 underline-offset-4">{drawingPrintingName}</a>.
+          {drawingPrintingDescription}
+        </p>
 
         <a
           href="/quote/custom-branding-printing"

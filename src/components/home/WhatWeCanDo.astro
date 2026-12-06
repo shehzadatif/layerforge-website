@@ -1,4 +1,6 @@
 ---
+import { drawingPrintingDescription, drawingPrintingHref, drawingPrintingName } from "../../lib/drawingPrinting";
+
 // real-workshop.webp: Snapmaker Official via Unsplash, free under the Unsplash License.
 // https://unsplash.com/photos/3d-printer-with-tools-and-creations-in-workshop-X-Q7NAwnwE0
 const capabilities = [
@@ -16,9 +18,13 @@ const capabilities = [
   <div class="mx-auto max-w-7xl px-6">
     <div class="max-w-3xl">
       <p class="text-sm font-bold uppercase tracking-[0.28em] text-yellow-600">What we can do</p>
-      <h2 class="mt-4 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">Seven ways to create your custom product.</h2>
+      <h2 class="mt-4 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">Custom printing, engraving, and more.</h2>
       <p class="mt-6 text-lg leading-8 text-slate-600">Choose the type of service that fits your project, or simply tell us what you want made and we’ll help you choose.</p>
     </div>
+    <a href={drawingPrintingHref} class="mt-8 block rounded-2xl border border-yellow-200 bg-yellow-50 p-6 transition hover:border-yellow-500">
+      <h3 class="text-xl font-bold text-slate-950">{drawingPrintingName} <span aria-hidden="true">→</span></h3>
+      <p class="mt-2 text-slate-700">{drawingPrintingDescription}</p>
+    </a>
     <div class="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
       {capabilities.map((capability) => (
         <a href={capability.href} class="group overflow-hidden rounded-3xl border border-slate-200 bg-slate-950 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">

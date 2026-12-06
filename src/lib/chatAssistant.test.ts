@@ -152,6 +152,18 @@ describe("chat assistant topic matching", () => {
     expect(response.actions?.[0]?.href).toContain("#printing-options");
   });
 
+  it.each(["Do you print ARCH D?", "Can I get 24x36 blueprints?", "Can you print floor plans?"])(
+    "answers drawing printing questions without catalogue data: %s",
+    (question) => {
+      const response = answerSiteQuestion(question);
+
+      expect(response.text).toContain("24 × 36 inch sheets");
+      expect(response.actions?.[0]?.href).toBe(
+        "/quote/custom-branding-printing?item=ARCH%20D%20drawing%20printing",
+      );
+    },
+  );
+
   it.each([
     "Do you make decals?",
     "Can I get a decal for my car?",

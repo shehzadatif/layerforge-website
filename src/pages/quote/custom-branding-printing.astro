@@ -1,8 +1,10 @@
 ---
 import MainLayout from "../../layouts/MainLayout.astro";
 import { getPacificDateInputValue } from "../../lib/dateUtils";
+import { drawingPrintingName } from "../../lib/drawingPrinting";
 
 const selectedItem = Astro.url.searchParams.get("item")?.trim().slice(0, 160) ?? "";
+const isDrawingPrint = selectedItem === drawingPrintingName;
 ---
 
 <MainLayout title="Request a Custom Product Quote | Layer Forge Canada" description="Tell Layer Forge Canada what item you want customized, the quantity, and what should go on it.">
@@ -10,7 +12,7 @@ const selectedItem = Astro.url.searchParams.get("item")?.trim().slice(0, 160) ??
     <div class="mx-auto max-w-4xl px-6">
       <p class="text-sm font-black uppercase tracking-[0.26em] text-yellow-400">Custom Branding &amp; Printing</p>
       <h1 class="mt-4 text-4xl font-black tracking-tight sm:text-5xl">Request a quote.</h1>
-      <p class="mt-5 max-w-3xl text-lg leading-8 text-slate-300">Tell us what you want, how many you need, and what should go on it. We’ll reply with the available options, price, and timing.</p>
+      <p class="mt-5 max-w-3xl text-lg leading-8 text-slate-300">{isDrawingPrint ? "Tell us how many copies you need and share your drawing PDF if it’s ready. We’ll reply with pricing and timing." : "Tell us what you want, how many you need, and what should go on it. We’ll reply with the available options, price, and timing."}</p>
     </div>
   </section>
 
@@ -38,24 +40,24 @@ const selectedItem = Astro.url.searchParams.get("item")?.trim().slice(0, 160) ??
                 <input name="customItem" type="text" maxlength="160" required placeholder="For example: tumblers, mouse pads, or gift boxes" class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3.5 focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-200" />
               </label>
             )}
-            <label class="block"><span class="text-sm font-bold text-slate-700">Quantity *</span><input name="quantity" type="number" min="1" max="10000" value="1" required class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3.5 focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-200" /></label>
+            <label class="block"><span class="text-sm font-bold text-slate-700">{isDrawingPrint ? "Number of copies *" : "Quantity *"}</span><input name="quantity" type="number" min="1" max="10000" value="1" required class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3.5 focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-200" /></label>
             <label class="block"><span class="text-sm font-bold text-slate-700">Needed by <span class="font-normal text-slate-500">(optional)</span></span><input name="dueDate" type="date" min={getPacificDateInputValue(3)} class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3.5 focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-200" /></label>
-            <label class="block sm:col-span-2">
+            {!isDrawingPrint && <label class="block sm:col-span-2">
               <span class="text-sm font-bold text-slate-700">Do you already have the item?</span>
               <select name="productSource" class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-200">
                 <option value="">I’m not sure</option><option>I need Layer Forge to supply it</option><option>I already have it</option>
               </select>
-            </label>
+            </label>}
             <label class="block sm:col-span-2">
-              <span class="text-sm font-bold text-slate-700">What would you like on it? *</span>
-              <textarea name="notes" rows="4" required placeholder="For example: our logo on one side, individual names on the other side, printed in black." class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3.5 focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-200"></textarea>
+              <span class="text-sm font-bold text-slate-700">{isDrawingPrint ? "Drawing details *" : "What would you like on it? *"}</span>
+              <textarea name="notes" rows="4" required placeholder={isDrawingPrint ? "Tell us how many sheets are in the drawing set and note any scale requirements." : "For example: our logo on one side, individual names on the other side, printed in black."} class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3.5 focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-200"></textarea>
             </label>
             <div class="sm:col-span-2">
-              <span class="text-sm font-bold text-slate-700">Artwork or reference file <span class="font-normal text-slate-500">(optional)</span></span>
+              <span class="text-sm font-bold text-slate-700">{isDrawingPrint ? "Drawing PDF" : "Artwork or reference file"} <span class="font-normal text-slate-500">(optional)</span></span>
               <label for="branding-file" class="mt-2 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 px-6 py-6 text-center transition hover:border-yellow-400 hover:bg-yellow-50">
-                <span class="font-bold text-slate-800">Choose a file</span><span class="mt-1 text-sm text-slate-500">Logo, artwork, photo, or reference · up to 50 MB</span>
+                <span class="font-bold text-slate-800">Choose a file</span><span class="mt-1 text-sm text-slate-500">{isDrawingPrint ? "PDF up to 50 MB" : "Logo, artwork, photo, or reference · up to 50 MB"}</span>
               </label>
-              <input id="branding-file" name="file" type="file" accept=".ai,.svg,.eps,.pdf,.png,.jpg,.jpeg,.webp" class="hidden" />
+              <input id="branding-file" name="file" type="file" accept={isDrawingPrint ? ".pdf" : ".ai,.svg,.eps,.pdf,.png,.jpg,.jpeg,.webp"} class="hidden" />
               <p data-file-name class="mt-2 text-sm font-semibold text-slate-600" aria-live="polite"></p>
             </div>
           </div>

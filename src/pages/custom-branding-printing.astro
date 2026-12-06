@@ -1,5 +1,6 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
+import { drawingPrintingDescription, drawingPrintingName, drawingPrintingQuoteHref } from "../lib/drawingPrinting";
 
 const productGroups = [
   {
@@ -190,6 +191,17 @@ const printingOptions = [
         ))}
       </div>
       <p class="mt-8 text-sm leading-6 text-slate-600">Product colours, sizes, print areas, and availability depend on the item. We confirm these details before you approve the order.</p>
+    </div>
+  </section>
+
+  <section id="arch-d-drawing-printing" class="scroll-mt-28 bg-white py-14 sm:py-20">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="rounded-3xl border border-yellow-200 bg-yellow-50 p-7 sm:p-10">
+        <h2 class="text-3xl font-black tracking-tight text-slate-950">{drawingPrintingName}</h2>
+        <p class="mt-4 leading-7 text-slate-700">{drawingPrintingDescription}</p>
+        <p class="mt-2 leading-7 text-slate-700">Send your PDF and tell us how many copies you need. Include any scale requirements and your deadline.</p>
+        <a href={drawingPrintingQuoteHref} class="mt-6 inline-flex rounded-xl bg-slate-950 px-6 py-3 font-bold text-white hover:bg-slate-800">Get a drawing print quote</a>
+      </div>
     </div>
   </section>
 
