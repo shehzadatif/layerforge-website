@@ -48,6 +48,7 @@ const linkClass = (href: string) => `transition hover:text-yellow-400 ${isActive
           </div>
         </div>
       </details>
+      <a href="/pricing" class={linkClass("/pricing")} aria-current={isActive("/pricing") ? "page" : undefined}>Pricing</a>
       <a href={primaryLinks[1].href} class={linkClass(primaryLinks[1].href)} aria-current={isActive(primaryLinks[1].href) ? "page" : undefined}>{primaryLinks[1].label}</a>
       <a href="/contact" class={`inline-flex items-center justify-center rounded-xl px-5 py-3 font-bold transition hover:-translate-y-0.5 hover:bg-yellow-300 ${isActive("/contact") ? "bg-yellow-300 text-slate-950" : "bg-yellow-400 text-slate-950"}`} aria-current={isActive("/contact") ? "page" : undefined}>Contact Us</a>
       <CartBadge client:load />
@@ -60,6 +61,7 @@ const linkClass = (href: string) => `transition hover:text-yellow-400 ${isActive
   <div id="mobile-menu" class="hidden max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-white/10 bg-slate-950 px-5 pb-6 pt-4 lg:hidden">
     <div class="mx-auto max-w-7xl space-y-1">
       <a href="/what-we-make" class={`block rounded-xl px-4 py-3 font-semibold transition hover:bg-white/10 ${isActive("/what-we-make") ? "bg-white/10 text-yellow-400" : "text-white"}`}>What We Customize</a>
+      <a href="/pricing" class={`block rounded-xl px-4 py-3 font-semibold transition hover:bg-white/10 ${isActive("/pricing") ? "bg-white/10 text-yellow-400" : "text-white"}`} aria-current={isActive("/pricing") ? "page" : undefined}>Pricing</a>
       <div class="pt-3">
         <p class="px-4 pb-2 text-xs font-black uppercase tracking-[0.18em] text-yellow-400">Services</p>
         <div class="grid gap-1 sm:grid-cols-2">
