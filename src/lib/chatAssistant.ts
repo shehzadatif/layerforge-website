@@ -3,6 +3,7 @@ import {
   drawingPrintingQuoteHref,
   drawingPrintingSheetRates,
 } from "./drawingPrinting";
+import { priceListSections } from "./priceList";
 
 export interface ChatAction {
   label: string;
@@ -486,6 +487,34 @@ function includesKeyword(question: string, keyword: string): boolean {
   return ` ${question} `.includes(` ${normalizedKeyword} `);
 }
 
+function publishedPriceAnswer(question: string): string | undefined {
+  // These mug options have no published price. Avoid quoting the standard printed mug rate for them.
+  if (["colour changing", "color changing", "heat reveal", "magic mug", "mug gift set", "mug gift sets"].some((term) => includesKeyword(question, term))) {
+    return undefined;
+  }
+
+  const asksAboutExtras = /\b(fees?|charges?|cleanup|correction|setup|background removal|extra artwork)\b/.test(question);
+  const matchedRows = priceListSections.flatMap(({ id, rows }) =>
+    rows.flatMap(([item, price, aliases]) => {
+      if (asksAboutExtras && !price.startsWith("+")) return [];
+      const matchingAliases = aliases?.filter((alias) => includesKeyword(question, alias));
+      if (!matchingAliases?.length) return [];
+      return [{ item: id === "canvas" ? `Canvas print, ${item}` : item, price, aliases: matchingAliases }];
+    }),
+  );
+
+  const matchedAliases = new Set(matchedRows.flatMap(({ aliases }) => aliases));
+  // A specific match such as "travel mug" takes precedence over "mug".
+  const bestAliases = new Set([...matchedAliases].filter((alias) =>
+    ![...matchedAliases].some((other) => other !== alias && includesKeyword(other, alias)),
+  ));
+  const prices = matchedRows.filter(({ aliases }) => aliases.some((alias) => bestAliases.has(alias)));
+  if (!prices.length) return undefined;
+
+  const entries = prices.map(({ item, price }) => `${item}: ${price}.`);
+  return `Here’s what’s listed in Canadian dollars, before applicable taxes. ${entries.join(" ")}`;
+}
+
 export function findChatTopic(question: string): ChatTopic | null {
   const normalizedQuestion = normalizeChatQuestion(question);
 
@@ -722,6 +751,16 @@ export function answerSiteQuestion(
 
   if (directTopic?.id === "drawing-printing") {
     return { text: directTopic.answer, actions: directTopic.actions };
+  }
+
+  if (asksAboutPricing) {
+    const answer = publishedPriceAnswer(normalizedQuestion);
+    if (answer) {
+      return {
+        text: answer,
+        actions: [priceListAction, { label: "Request a quote", href: "/quote" }],
+      };
+    }
   }
 
   if (directTopic?.id === "decals" || asksAboutPricing) {
