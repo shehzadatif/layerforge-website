@@ -355,6 +355,20 @@ export const priceListSections: PriceListSection[] = [
         ["wallet engraving", "engrave a wallet"],
       ],
       [
+        "Leather engraving, pouches, cases, belts and accessories",
+        "From $15",
+        [
+          "leather engraving",
+          "engrave leather",
+          "engraved leather",
+          "leather pouch",
+          "leather pouches",
+          "leather belt",
+          "leather belts",
+          "leather accessories",
+        ],
+      ],
+      [
         "Silver plate engraving",
         "$15 to $20",
         ["silver plate engraving", "engrave silver plate"],
@@ -524,4 +538,115 @@ export const priceListSections: PriceListSection[] = [
     note: "Send a PDF of your blueprints, site plans or CAD drawings. We print on 20 lb bond paper. Same-day pickup is available on most orders.",
     href: drawingPrintingHref,
   },
+  {
+    id: "poster-sign-printing",
+    title: "Poster & sign printing",
+    rows: [
+      [
+        "Poster, 12 × 18 in, matte coated paper",
+        "$10",
+        printSizeAliases("poster", 12, 18),
+      ],
+      [
+        "Poster, 18 × 24 in, matte coated paper",
+        "$15",
+        printSizeAliases("poster", 18, 24),
+      ],
+      [
+        "Poster, 24 × 36 in, matte coated paper",
+        "$25",
+        printSizeAliases("poster", 24, 36),
+      ],
+      [
+        "Shop signs, menu boards, photo posters, wedding and event signs",
+        "Same poster prices by size",
+        [
+          "shop sign",
+          "shop signs",
+          "menu board",
+          "menu boards",
+          "photo poster",
+          "photo posters",
+          "wedding sign",
+          "wedding signs",
+          "event sign",
+          "event signs",
+        ],
+      ],
+      [
+        "Custom poster or sign sizes up to 24 in wide",
+        "Quote per order",
+        [
+          "custom poster size",
+          "custom poster sizes",
+          "custom sign size",
+          "custom sign sizes",
+        ],
+      ],
+    ],
+    note: "Printed on heavyweight matte coated poster paper. Quantity discounts are available on five or more posters. Same-day pickup is available on most orders.",
+  },
+  {
+    id: "banner-printing",
+    title: "Banner printing",
+    rows: [
+      [
+        "Banner, 24 × 36 in (2 × 3 ft)",
+        "$40",
+        printSizeAliases("banner", 24, 36, 3),
+      ],
+      [
+        "Banner, 24 × 48 in (2 × 4 ft)",
+        "$50",
+        printSizeAliases("banner", 24, 48, 4),
+      ],
+      [
+        "Banner, 24 × 60 in (2 × 5 ft)",
+        "$60",
+        printSizeAliases("banner", 24, 60, 5),
+      ],
+      [
+        "Banner, 24 × 72 in (2 × 6 ft)",
+        "$70",
+        printSizeAliases("banner", 24, 72, 6),
+      ],
+      [
+        "Custom banner sizes up to 24 in wide",
+        "Quote per order",
+        ["custom banner size", "custom banner sizes"],
+      ],
+    ],
+    note: "Printed on tear- and water-resistant matte polypropylene banner media for indoor, window and short-term outdoor use. Grommets are available on request.",
+  },
 ];
+
+function printSizeAliases(
+  item: string,
+  width: number,
+  length: number,
+  lengthInFeet?: number,
+): string[] {
+  const sizes = [
+    `${width}x${length}`,
+    `${width} x ${length}`,
+    `${width} ${length}`,
+  ];
+  if (lengthInFeet !== undefined)
+    sizes.push(
+      `2x${lengthInFeet}`,
+      `2 x ${lengthInFeet}`,
+      `2 ${lengthInFeet}`,
+      `2 x ${lengthInFeet} ft`,
+    );
+  return [
+    item,
+    `${item}s`,
+    ...sizes.flatMap((size) => [
+      `${size} ${item}`,
+      `${size} ${item}s`,
+      `${item} ${size}`,
+      `${item}s ${size}`,
+      `${size} inch ${item}`,
+    ]),
+  ];
+}

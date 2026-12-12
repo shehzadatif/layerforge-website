@@ -162,6 +162,10 @@ describe("chat assistant topic matching", () => {
     ["How much for a colour-changing mug?", [], ["$10 each", "Travel mug"]],
     ["What's the price of a mousepad?", ["$10 each", "$7 each"], []],
     ["How much is an 8x10 canvas print?", ["$24.99"], ["$29.99"]],
+    ["How much is leather engraving?", ["From $15"], []],
+    ["How much is a 24 × 36 poster?", ["$25"], ["$5 per sheet", "$15"]],
+    ["What is the price of a 24 x 36 banner?", ["$40"], ["$5 per sheet", "$50"]],
+    ["How much for a 2 x 6 ft banner?", ["$70"], ["$40"]],
     ["How much are small custom decals?", ["From $5"], ["From $10"]],
     ["What's the fee for UV-DTF image correction?", ["+$15"], ["$65"]],
   ])("uses published prices and keeps the price list link: %s", (question, expected, excluded) => {

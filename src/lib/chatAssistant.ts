@@ -749,10 +749,6 @@ export function answerSiteQuestion(
     includesKeyword(normalizedQuestion, keyword),
   );
 
-  if (directTopic?.id === "drawing-printing") {
-    return { text: directTopic.answer, actions: directTopic.actions };
-  }
-
   if (asksAboutPricing) {
     const answer = publishedPriceAnswer(normalizedQuestion);
     if (answer) {
@@ -761,6 +757,10 @@ export function answerSiteQuestion(
         actions: [priceListAction, { label: "Request a quote", href: "/quote" }],
       };
     }
+  }
+
+  if (directTopic?.id === "drawing-printing") {
+    return { text: directTopic.answer, actions: directTopic.actions };
   }
 
   if (directTopic?.id === "decals" || asksAboutPricing) {
