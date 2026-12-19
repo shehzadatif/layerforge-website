@@ -2,6 +2,7 @@ import {
   drawingPrintingHref,
   drawingPrintingQuoteHref,
   drawingPrintingSheetRates,
+  drawingPrintingTurnaround,
 } from "./drawingPrinting";
 import { priceListSections } from "./priceList";
 
@@ -42,7 +43,7 @@ export const CHAT_TOPICS: ChatTopic[] = [
     id: "drawing-printing",
     title: "ARCH D drawing printing",
     keywords: ["arch d", "archd", "24x36", "24 x 36", "24 36", "blueprint", "blueprints", "drawing printing", "print drawings", "print plans", "floor plan", "floor plans", "construction plans", "site plan", "site plans", "plan printing", "architectural drawings", "large format printing"],
-    answer: `We print blueprints and plans on 24 × 36 inch sheets (ARCH D) in Surrey, BC. It’s ${drawingPrintingSheetRates.blackAndWhite} in black and white or ${drawingPrintingSheetRates.colour} in colour, in CAD before applicable taxes. Smaller sizes and plan sets of 10 or more sheets are quoted per order. Send your PDF with the number of copies and any scale requirements. Same-day pickup is available on most orders.`,
+    answer: `We print blueprints and plans on 24 × 36 inch sheets (ARCH D) in Surrey, BC. It’s ${drawingPrintingSheetRates.blackAndWhite} in black and white or ${drawingPrintingSheetRates.colour} in colour, in CAD before applicable taxes. Smaller sizes and plan sets of 10 or more sheets are quoted per order. Send your PDF with the number of copies and any scale requirements. ${drawingPrintingTurnaround}`,
     actions: [
       { label: "Get a drawing print quote", href: drawingPrintingQuoteHref },
       { label: "See drawing printing details", href: drawingPrintingHref },

@@ -1,6 +1,6 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
-import { drawingPrintingPrices, drawingPrintingQuoteHref } from "../lib/drawingPrinting";
+import { drawingPrintingPrices, drawingPrintingQuoteHref, drawingPrintingTurnaround } from "../lib/drawingPrinting";
 ---
 
 <MainLayout
@@ -41,7 +41,7 @@ import { drawingPrintingPrices, drawingPrintingQuoteHref } from "../lib/drawingP
       <h2 class="text-xl font-bold text-slate-950">What to send</h2>
       <p class="mt-2 leading-7 text-slate-700">Attach a print-ready PDF. Tell us how many copies you need, whether you want black and white or colour, and any scale or deadline requirements.</p>
       <h2 class="mt-5 text-xl font-bold text-slate-950">Pickup in Surrey, BC</h2>
-      <p class="mt-2 leading-7 text-slate-700">Same-day pickup is available on most drawing orders. Include your deadline so we can confirm timing with your quote.</p>
+      <p class="mt-2 leading-7 text-slate-700">{drawingPrintingTurnaround} Include your deadline so we can confirm timing with your quote.</p>
     </section>
 
     <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
