@@ -5,7 +5,7 @@ import { drawingPrintingDescription, drawingPrintingHref, drawingPrintingName } 
 // https://unsplash.com/photos/3d-printer-with-tools-and-creations-in-workshop-X-Q7NAwnwE0
 const capabilities = [
   { title: "3D Printing", description: "Custom parts and useful products made from your file, measurements, sample, or idea.", examples: ["Functional parts", "Prototypes", "Replacement parts", "Tool & battery holders"], image: "/images/3d-printing/real-workshop.webp", href: "/3d-printing#applications", action: "See 3D printing options" },
-  { title: "Laser Engraving", description: "Permanent names, logos, messages, and artwork on suitable products and materials.", examples: ["Tumblers", "Wooden gifts", "Plaques & awards", "Tags & tools"], image: "/images/laser-engraving/engraved-products.webp", href: "/laser-engraving#applications", action: "See engraving options" },
+  { title: "Laser Engraving", description: "Permanent names, logos, messages, and artwork on suitable products and materials.", examples: ["Tumblers", "Leather accessories", "Wooden gifts", "Plaques & awards"], image: "/images/laser-engraving/engraved-products.webp", href: "/laser-engraving#applications", action: "See engraving options" },
   { title: "UV Printing", description: "Full-colour printing directly on suitable products with a smooth, detailed finish.", examples: ["Canvas prints", "Phone cases", "Acrylic products", "Signs"], image: "/images/uv-printing/mustang-canvas.webp", href: "/what-we-make?search=full-colour", action: "Browse UV product ideas" },
   { title: "Sublimation Printing", description: "Bright, long-lasting colour for specially coated products, photos, artwork, and branding.", examples: ["Coffee mugs", "Colour-changing mugs", "Tumblers", "Mouse pads & coasters"], image: "/images/sublimation/sublimation-mug.webp", href: "/what-we-make?search=sublimation", action: "Browse sublimation products" },
   { title: "Inkjet Printing", description: "Clear, colourful printing for stickers, labels, decals, paper pieces, and other suitable media.", examples: ["Custom decals", "Product labels", "Logo stickers", "Packaging inserts"], image: "/images/solutions/promotional-products.png", href: "/what-we-make#labels", action: "Browse stickers, labels & decals" },
@@ -21,10 +21,16 @@ const capabilities = [
       <h2 class="mt-4 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">Custom printing, engraving, and more.</h2>
       <p class="mt-6 text-lg leading-8 text-slate-600">Choose the type of service that fits your project, or simply tell us what you want made and we’ll help you choose.</p>
     </div>
-    <a href={drawingPrintingHref} class="mt-8 block rounded-2xl border border-yellow-200 bg-yellow-50 p-6 transition hover:border-yellow-500">
-      <h3 class="text-xl font-bold text-slate-950">{drawingPrintingName} <span aria-hidden="true">→</span></h3>
-      <p class="mt-2 text-slate-700">{drawingPrintingDescription}</p>
-    </a>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2">
+      <a href={drawingPrintingHref} class="block rounded-2xl border border-yellow-200 bg-yellow-50 p-6 transition hover:border-yellow-500">
+        <h3 class="text-xl font-bold text-slate-950">{drawingPrintingName} <span aria-hidden="true">→</span></h3>
+        <p class="mt-2 text-slate-700">{drawingPrintingDescription}</p>
+      </a>
+      <a href="/what-we-make#signs" class="block rounded-2xl border border-yellow-200 bg-yellow-50 p-6 transition hover:border-yellow-500">
+        <h3 class="text-xl font-bold text-slate-950">Posters, banners &amp; signs <span aria-hidden="true">→</span></h3>
+        <p class="mt-2 text-slate-700">Matte posters, tear-resistant banners, and wedding signs printed on paper or mounted on foam board.</p>
+      </a>
+    </div>
     <div class="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
       {capabilities.map((capability) => (
         <a href={capability.href} class="group overflow-hidden rounded-3xl border border-slate-200 bg-slate-950 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">

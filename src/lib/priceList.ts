@@ -14,6 +14,12 @@ interface PriceListSection {
   href?: string;
 }
 
+const posterSizes = [
+  { width: 12, height: 18, price: "$10" },
+  { width: 18, height: 24, price: "$15" },
+  { width: 24, height: 36, price: "$25" },
+];
+
 export const priceListSections: PriceListSection[] = [
   {
     id: "apparel",
@@ -542,23 +548,13 @@ export const priceListSections: PriceListSection[] = [
     id: "poster-sign-printing",
     title: "Poster & sign printing",
     rows: [
+      ...posterSizes.map(({ width, height, price }): PriceListRow => [
+        `Poster, ${width} × ${height} in, matte coated paper`,
+        price,
+        printSizeAliases("poster", width, height),
+      ]),
       [
-        "Poster, 12 × 18 in, matte coated paper",
-        "$10",
-        printSizeAliases("poster", 12, 18),
-      ],
-      [
-        "Poster, 18 × 24 in, matte coated paper",
-        "$15",
-        printSizeAliases("poster", 18, 24),
-      ],
-      [
-        "Poster, 24 × 36 in, matte coated paper",
-        "$25",
-        printSizeAliases("poster", 24, 36),
-      ],
-      [
-        "Shop signs, menu boards, photo posters, wedding and event signs",
+        "Shop signs, menu boards, photo posters and event signs on poster paper",
         "Same poster prices by size",
         [
           "shop sign",
@@ -567,8 +563,6 @@ export const priceListSections: PriceListSection[] = [
           "menu boards",
           "photo poster",
           "photo posters",
-          "wedding sign",
-          "wedding signs",
           "event sign",
           "event signs",
         ],
@@ -585,6 +579,28 @@ export const priceListSections: PriceListSection[] = [
       ],
     ],
     note: "Printed on heavyweight matte coated poster paper. Quantity discounts are available on five or more posters. Same-day pickup is available on most orders.",
+  },
+  {
+    id: "wedding-signs",
+    title: "Wedding signs",
+    rows: [
+      [
+        "Wedding sign, 18 × 24 in, mounted on foam board",
+        "$35",
+        weddingSignAliases(18, 24, "foam board sign"),
+      ],
+      [
+        "Wedding sign, 24 × 36 in, mounted on foam board",
+        "$49",
+        weddingSignAliases(24, 36, "foam board sign"),
+      ],
+      ...posterSizes.map(({ width, height, price }): PriceListRow => [
+        `Wedding sign, ${width} × ${height} in, poster only`,
+        price,
+        weddingSignAliases(width, height, "wedding poster"),
+      ]),
+    ],
+    note: "Available for welcome signs, seating charts, bar and drink menus, table numbers, memorial signs, signature drink signs, directional signs, favour signs, and ceremony or reception signage. Pricing covers the sign. Please supply your own easel or stand. Pickup in Surrey, BC. Shipping or delivery across Canada is available by quote.",
   },
   {
     id: "banner-printing",
@@ -619,6 +635,22 @@ export const priceListSections: PriceListSection[] = [
     note: "Printed on tear- and water-resistant matte polypropylene banner media for indoor, window and short-term outdoor use. Grommets are available on request.",
   },
 ];
+
+function weddingSignAliases(
+  width: number,
+  height: number,
+  format: string,
+): string[] {
+  return [
+    ...printSizeAliases("wedding sign", width, height),
+    ...printSizeAliases(format, width, height),
+    "wedding signage",
+    "welcome sign",
+    "welcome signs",
+    "seating chart",
+    "seating charts",
+  ];
+}
 
 function printSizeAliases(
   item: string,

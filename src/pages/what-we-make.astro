@@ -30,6 +30,7 @@ const items = [
   { category: "drinkware", name: "Cups with straws", detail: "Cold drink cups with names, logos, or artwork.", terms: "cold cup straw tumbler" },
   { category: "drinkware", name: "Thermos bottles", detail: "Insulated bottles for work, travel, and gifts.", terms: "flask hot drink travel bottle" },
   { category: "drinkware", name: "Travel bottles", detail: "Logos, names, or full-colour designs.", terms: "sports bottle gym flask" },
+  { category: "drinkware", name: "Engraved hip flasks", detail: "Add a name, initials, logo, or message to a hip flask.", terms: "flask laser engraving gift", priceSection: "drinkware" },
 
   { category: "apparel", name: "T-shirts", detail: "Logos, artwork, names, and event designs.", terms: "tee shirt clothing uniform merch" },
   { category: "apparel", name: "Polo shirts", detail: "For staff, teams, and business clothing.", terms: "golf shirt uniform" },
@@ -39,6 +40,8 @@ const items = [
   { category: "apparel", name: "Tote bags", detail: "Reusable bags for stores, events, and gifts.", terms: "canvas shopping bag" },
   { category: "apparel", name: "Aprons", detail: "For restaurants, markets, makers, and events.", terms: "cooking kitchen cafe" },
   { category: "apparel", name: "Workwear", detail: "Branded clothing for employees and crews.", terms: "uniform staff trades" },
+  { category: "apparel", name: "Hi-vis safety wear", detail: "Add your company logo to suitable high-visibility workwear.", terms: "high visibility hi vis hivis safety vest workwear", priceSection: "apparel" },
+  { category: "apparel", name: "DTF transfers", detail: "Order full-colour transfers for suitable clothing and bags.", terms: "direct to film heat transfer shirt apparel", priceSection: "custom-products" },
   { category: "apparel", name: "Jackets", detail: "Selected jackets and outerwear for teams and staff.", terms: "coat vest outerwear" },
   { category: "apparel", name: "Long-sleeve shirts", detail: "Logos, artwork, and team or event designs.", terms: "long sleeve tee clothing" },
   { category: "apparel", name: "Tank tops", detail: "Custom designs for teams, events, and everyday wear.", terms: "sleeveless shirt gym" },
@@ -89,12 +92,15 @@ const items = [
   { category: "boxes", name: "Gift bags", detail: "Names, logos, and event designs on suitable bags.", terms: "paper bag present packaging" },
   { category: "boxes", name: "Packaging sleeves", detail: "Branded sleeves for boxes, products, and gift sets.", terms: "paper wrap belly band" },
 
+  { category: "signs", name: "Matte posters", detail: "Full-colour photo posters, shop signs, and menu boards on heavyweight matte paper. Standard sizes are 12 × 18, 18 × 24, and 24 × 36 inches.", terms: "poster print wall art photo shop sign menu board 12x18 18x24 24x36", priceSection: "poster-sign-printing" },
+  { category: "signs", name: "Custom banners", detail: "Tear- and water-resistant banners for shops, events, windows, and short-term outdoor use. Available in 2 ft widths with grommets on request.", terms: "banner grand opening sale event job site signage 2x3 2x4 2x5 2x6 24x36 24x48 24x60 24x72", priceSection: "banner-printing" },
+  { category: "signs", name: "Mounted foam-board signs", detail: "Rigid signs for weddings and events in 18 × 24 and 24 × 36 inches. Please supply your own easel or stand.", terms: "foam board mounted foamcore wedding welcome sign seating chart event 18x24 24x36", priceSection: "wedding-signs" },
   { category: "signs", name: "Acrylic signs", detail: "Business, counter, door, desk, and event signs.", terms: "clear plastic sign logo" },
   { category: "signs", name: "Wood signs", detail: "Business, home, wedding, and event signs.", terms: "wooden sign decor" },
   { category: "signs", name: "Metal signs", detail: "Print on suitable coated or prepared metal signs.", terms: "aluminum business sign" },
   { category: "signs", name: "Counter signs", detail: "Small signs for prices, services, menus, or messages.", terms: "table retail desk display" },
   { category: "signs", name: "QR code signs", detail: "Link customers to menus, reviews, websites, or contact details.", terms: "scan google review social media" },
-  { category: "signs", name: "Wedding & event signs", detail: "Welcome signs, table signs, names, and dates.", terms: "party bridal reception" },
+  { category: "signs", name: "Wedding & event signs", detail: "Welcome signs, seating charts, bar and signature drink menus, favour signs, and ceremony or reception signs. Choose a poster print or mounted foam board.", terms: "wedding welcome sign seating chart bar menu signature drink table number memorial directional favour favor ceremony party bridal reception poster foam board", priceSection: "wedding-signs" },
   { category: "signs", name: "Table numbers", detail: "Matching numbers and signs for events and restaurants.", terms: "wedding restaurant reserved" },
   { category: "signs", name: "Door signs", detail: "Names, room labels, hours, and simple directions.", terms: "office room wayfinding" },
   { category: "signs", name: "Reception signs", detail: "Business names and logos for front desks and waiting areas.", terms: "office lobby logo sign" },
@@ -133,6 +139,9 @@ const items = [
   { category: "gifts", name: "Employee gifts", detail: "Single gifts or matching sets for staff.", terms: "team recognition onboarding" },
   { category: "gifts", name: "Client gifts", detail: "Useful branded gifts for customers and partners.", terms: "corporate thank you appreciation" },
   { category: "gifts", name: "Wallets & card holders", detail: "Names, initials, or logos on suitable leather goods.", terms: "leather wallet business card" },
+  { category: "gifts", name: "Engraved leather accessories", detail: "Add names, logos, or designs to suitable leather pouches, cases, belts, and accessories.", terms: "leather engraving pouch case belt monogram gift", priceSection: "engraving" },
+  { category: "gifts", name: "Engraved metal business cards", detail: "Single- or double-sided engraving. Choose supplied cards or ask us about engraving your own blanks.", terms: "metal business card laser engraving business branding", priceSection: "engraving" },
+  { category: "gifts", name: "Engraved silver plates", detail: "Add a name, date, or message to a suitable silver plate.", terms: "silver plate engraving gift keepsake", priceSection: "engraving" },
   { category: "gifts", name: "Compact mirrors", detail: "Names, photos, artwork, or event designs.", terms: "pocket mirror wedding gift" },
   { category: "gifts", name: "Badges", detail: "Names, roles, logos, or small designs.", terms: "name badge staff event" },
   { category: "gifts", name: "Pins", detail: "Logos, artwork, names, or event designs on suitable blanks.", terms: "button pin badge" },
@@ -167,6 +176,11 @@ const items = [
   { category: "custom", name: "Replacement parts", detail: "Selected plastic parts made from a sample or measurements.", terms: "repair discontinued broken" },
   { category: "custom", name: "Sample parts & products", detail: "A first physical version of a part or product idea.", terms: "prototype sample invention test model" },
   { category: "custom", name: "Tool & battery holders", detail: "Custom holders for workshops and garages.", terms: "mount dewalt makita milwaukee storage" },
+  { category: "custom", name: "Battery caddies", detail: "3D-printed caddies and multi-slot holders for workshop batteries.", terms: "battery caddy multi slot storage workshop", priceSection: "3d-printing" },
+  { category: "custom", name: "Table saw hose adapters", detail: "Straight or elbow dust hose adapters for compatible DeWalt table saws.", terms: "dewalt table saw hose adapter dust collector 3d printing", priceSection: "3d-printing" },
+  { category: "custom", name: "EV charger & cable holders", detail: "Mounts for compatible EV chargers and charging cables.", terms: "electric vehicle charger cable holder mount 3d printing", priceSection: "3d-printing" },
+  { category: "custom", name: "Orbital sander holders", detail: "3D-printed holders for suitable orbital sanders and workshop tools.", terms: "orbital sander tool mount workshop 3d printing", priceSection: "3d-printing" },
+  { category: "custom", name: "Custom artwork", detail: "Get artwork made for your printed or engraved project.", terms: "artwork creation custom design logo artwork prep", priceSection: "custom-products" },
   { category: "custom", name: "Small batches", detail: "Repeat the same approved item in a practical quantity.", terms: "short run quantity production" },
   { category: "custom", name: "Display pieces", detail: "Custom stands, holders, and parts for products or signs.", terms: "retail counter stand" },
   { category: "custom", name: "Brackets & mounts", detail: "Simple custom parts made for a specific fit or use.", terms: "holder adapter fixture" },
@@ -206,6 +220,7 @@ const initialSearch = Astro.url.searchParams.get("search")?.trim().slice(0, 120)
       <p class="text-sm font-black uppercase tracking-[0.26em] text-yellow-400">What we customize</p>
       <h1 class="mt-5 max-w-4xl text-5xl font-black tracking-tight sm:text-6xl">Find an item for your project.</h1>
       <p class="mt-6 max-w-3xl text-lg leading-8 text-slate-300">Search the list or choose a category. If you do not see your item, send us a photo and we will check it.</p>
+      <a href="/pricing" class="mt-4 inline-block font-semibold text-yellow-400 underline underline-offset-4">View the service &amp; price list</a>
 
       <div class="relative mt-10 max-w-4xl">
         <label for="item-search" class="sr-only">Search items</label>
@@ -257,6 +272,7 @@ const initialSearch = Astro.url.searchParams.get("search")?.trim().slice(0, 120)
                       <ProductVisual name={item.name} category={item.category} />
                       <h4 class="text-2xl font-black text-slate-950">{item.name}</h4>
                       <p class="mt-3 flex-1 leading-7 text-slate-600">{item.detail}</p>
+                      {"priceSection" in item && <a href={`/pricing#${item.priceSection}`} class="mt-3 w-fit text-sm font-bold text-slate-950 underline decoration-yellow-500 decoration-2 underline-offset-4">See pricing</a>}
                       <a href={`/quote/custom-branding-printing?${query.toString()}`} class="mt-5 inline-flex w-fit rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-bold text-slate-950 transition hover:border-slate-950 hover:bg-slate-950 hover:text-white">Ask about this item</a>
                     </article>
                   );
