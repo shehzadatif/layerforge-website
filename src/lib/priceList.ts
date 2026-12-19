@@ -400,7 +400,25 @@ export const priceListSections: PriceListSection[] = [
         ["metal business card", "metal business cards"],
       ],
       [
-        "Other engraving, including wood, leather, acrylic, slate, cutting boards, coasters, knives and awards",
+        "Laser-engraved gifts, including cutting boards, coasters, cake toppers and ornaments",
+        "From $15",
+        [
+          "laser engraved gift",
+          "laser engraved gifts",
+          "engraved gift",
+          "engraved gifts",
+          "engraved cutting board",
+          "engraved cutting boards",
+          "engraved coaster",
+          "engraved coasters",
+          "engraved ornament",
+          "engraved ornaments",
+          "engraved cake topper",
+          "engraved cake toppers",
+        ],
+      ],
+      [
+        "Other engraving, including wood, leather, acrylic, slate, knives and awards",
         "Quote per order",
         ["engraving", "laser engraving"],
       ],
@@ -486,6 +504,22 @@ export const priceListSections: PriceListSection[] = [
         "From $10",
         ["sign", "signs", "business display", "business displays"],
       ],
+      [
+        "Acrylic QR and table signs for menus, Google reviews and payments",
+        "From $25",
+        [
+          "acrylic qr",
+          "acrylic table sign",
+          "acrylic table signs",
+          "qr sign",
+          "qr signs",
+          "qr code sign",
+          "qr code signs",
+          "menu qr",
+          "google review qr",
+          "payment qr",
+        ],
+      ],
       ["Box printing", "$5 to $10 per box", ["box printing", "print on boxes"]],
       ["Artwork creation", "$25", ["artwork creation", "create artwork"]],
       [
@@ -563,8 +597,6 @@ export const priceListSections: PriceListSection[] = [
           "menu boards",
           "photo poster",
           "photo posters",
-          "event sign",
-          "event signs",
         ],
       ],
       [
@@ -582,25 +614,33 @@ export const priceListSections: PriceListSection[] = [
   },
   {
     id: "wedding-signs",
-    title: "Wedding signs",
+    title: "Wedding & event signs",
     rows: [
       [
-        "Wedding sign, 18 × 24 in, mounted on foam board",
+        "Wedding or event sign, 18 × 24 in, mounted on foam board",
         "$35",
-        weddingSignAliases(18, 24, "foam board sign"),
+        eventSignAliases(18, 24, "foam board sign"),
       ],
       [
-        "Wedding sign, 24 × 36 in, mounted on foam board",
+        "Wedding or event sign, 24 × 36 in, mounted on foam board or corrugated plastic",
         "$49",
-        weddingSignAliases(24, 36, "foam board sign"),
+        [
+          ...eventSignAliases(24, 36, "foam board sign"),
+          ...printSizeAliases("corrugated plastic sign", 24, 36),
+          "coro sign",
+          "coro signs",
+        ],
       ],
       ...posterSizes.map(({ width, height, price }): PriceListRow => [
-        `Wedding sign, ${width} × ${height} in, poster only`,
+        `Wedding or event sign, ${width} × ${height} in, poster only`,
         price,
-        weddingSignAliases(width, height, "wedding poster"),
+        [
+          ...eventSignAliases(width, height, "wedding poster"),
+          ...printSizeAliases("event poster", width, height),
+        ],
       ]),
     ],
-    note: "Available for welcome signs, seating charts, bar and drink menus, table numbers, memorial signs, signature drink signs, directional signs, favour signs, and ceremony or reception signage. Pricing covers the sign. Please supply your own easel or stand. Pickup in Surrey, BC. Shipping or delivery across Canada is available by quote.",
+    note: "Welcome signs, seating charts, menus, table numbers, memorial signs, and more for weddings, Jaggo, Mehndi, Maiyan, Haldi, Sangeet, birthdays, baby showers, and graduations. Pricing covers the sign. Please supply your own easel or stand. Pickup in Surrey, BC. Shipping or delivery across Canada is available by quote.",
   },
   {
     id: "banner-printing",
@@ -636,14 +676,25 @@ export const priceListSections: PriceListSection[] = [
   },
 ];
 
-function weddingSignAliases(
+function eventSignAliases(
   width: number,
   height: number,
   format: string,
 ): string[] {
   return [
     ...printSizeAliases("wedding sign", width, height),
+    ...printSizeAliases("event sign", width, height),
     ...printSizeAliases(format, width, height),
+    ...[
+      "jaggo",
+      "mehndi",
+      "maiyan",
+      "haldi",
+      "sangeet",
+      "birthday",
+      "baby shower",
+      "graduation",
+    ].flatMap((event) => [`${event} sign`, `${event} signs`]),
     "wedding signage",
     "welcome sign",
     "welcome signs",
