@@ -1,4 +1,8 @@
-import { drawingPrintingHref, drawingPrintingPrices } from "./drawingPrinting";
+import {
+  drawingPrintingHref,
+  drawingPrintingPrices,
+  drawingPrintingTurnaround,
+} from "./drawingPrinting";
 
 type PriceListRow = readonly [
   item: string,
@@ -173,7 +177,7 @@ export const priceListSections: PriceListSection[] = [
       ],
       [
         "Travel mug",
-        "Quote per order",
+        "Quote based on quantity and design",
         ["travel mug", "travel mugs", "travel cup", "travel cups"],
       ],
       [
@@ -268,7 +272,7 @@ export const priceListSections: PriceListSection[] = [
       ["Background removal or significant editing", "+$10"],
       ["Custom artwork or design", "+$15 to $30"],
     ],
-    note: "Basic photo adjustment is included.",
+    note: "Basic photo adjustment is included. Maximum canvas size is A3.",
   },
   {
     id: "decals",
@@ -322,11 +326,6 @@ export const priceListSections: PriceListSection[] = [
         ["uv dtf image correction", "uv dtf background removal"],
       ],
       ["UV-DTF extra artwork", "+$10 each", ["uv dtf extra artwork"]],
-      [
-        "Apply UV-DTF decals to 75 cups",
-        "+$22.50",
-        ["decal application to 75 cups"],
-      ],
       [
         "Rush service for decals",
         "+25%",
@@ -400,25 +399,7 @@ export const priceListSections: PriceListSection[] = [
         ["metal business card", "metal business cards"],
       ],
       [
-        "Laser-engraved gifts, including cutting boards, coasters, cake toppers and ornaments",
-        "From $15",
-        [
-          "laser engraved gift",
-          "laser engraved gifts",
-          "engraved gift",
-          "engraved gifts",
-          "engraved cutting board",
-          "engraved cutting boards",
-          "engraved coaster",
-          "engraved coasters",
-          "engraved ornament",
-          "engraved ornaments",
-          "engraved cake topper",
-          "engraved cake toppers",
-        ],
-      ],
-      [
-        "Other engraving, including wood, leather, acrylic, slate, knives and awards",
+        "Other engraving, including wood, leather, acrylic, slate, cutting boards, coasters, knives and awards",
         "Quote per order",
         ["engraving", "laser engraving"],
       ],
@@ -504,26 +485,10 @@ export const priceListSections: PriceListSection[] = [
         "From $10",
         ["sign", "signs", "business display", "business displays"],
       ],
-      [
-        "Acrylic QR and table signs for menus, Google reviews and payments",
-        "From $25",
-        [
-          "acrylic qr",
-          "acrylic table sign",
-          "acrylic table signs",
-          "qr sign",
-          "qr signs",
-          "qr code sign",
-          "qr code signs",
-          "menu qr",
-          "google review qr",
-          "payment qr",
-        ],
-      ],
       ["Box printing", "$5 to $10 per box", ["box printing", "print on boxes"]],
       ["Artwork creation", "$25", ["artwork creation", "create artwork"]],
       [
-        "DTF transfers and other personalized products",
+        "DTF transfers and personalized products for businesses, events and gifts",
         "Quote per order",
         ["dtf transfer", "dtf transfers"],
       ],
@@ -575,7 +540,7 @@ export const priceListSections: PriceListSection[] = [
     id: "drawing-printing",
     title: "Architectural drawing printing",
     rows: drawingPrintingPrices,
-    note: "Send a PDF of your blueprints, site plans or CAD drawings. We print on 20 lb bond paper. Same-day pickup is available on most orders.",
+    note: `Send a PDF of your blueprints, site plans or CAD drawings. We print on 20 lb bond paper. ${drawingPrintingTurnaround}`,
     href: drawingPrintingHref,
   },
   {
@@ -610,16 +575,21 @@ export const priceListSections: PriceListSection[] = [
         ],
       ],
     ],
-    note: "Printed on heavyweight matte coated poster paper. Quantity discounts are available on five or more posters. Same-day pickup is available on most orders.",
+    note: "Printed on heavyweight matte coated poster paper for rich colour, sharp text and a glare-free finish. Quantity discounts are available on five or more posters. Turnaround is 1–3 business days depending on quantity.",
   },
   {
     id: "wedding-signs",
     title: "Wedding & event signs",
     rows: [
       [
-        "Wedding or event sign, 18 × 24 in, mounted on foam board",
+        "Wedding or event sign, 18 × 24 in, mounted on foam board or corrugated plastic",
         "$35",
-        eventSignAliases(18, 24, "foam board sign"),
+        [
+          ...eventSignAliases(18, 24, "foam board sign"),
+          ...printSizeAliases("corrugated plastic sign", 18, 24),
+          "coro sign",
+          "coro signs",
+        ],
       ],
       [
         "Wedding or event sign, 24 × 36 in, mounted on foam board or corrugated plastic",
@@ -639,6 +609,40 @@ export const priceListSections: PriceListSection[] = [
           ...printSizeAliases("event poster", width, height),
         ],
       ]),
+      [
+        "Laser-engraved gifts, including cutting boards, coasters, cake toppers and ornaments",
+        "From $15",
+        [
+          "laser engraved gift",
+          "laser engraved gifts",
+          "engraved gift",
+          "engraved gifts",
+          "engraved cutting board",
+          "engraved cutting boards",
+          "engraved coaster",
+          "engraved coasters",
+          "engraved ornament",
+          "engraved ornaments",
+          "engraved cake topper",
+          "engraved cake toppers",
+        ],
+      ],
+      [
+        "Acrylic QR and table signs for menus, Google reviews and payments",
+        "From $25",
+        [
+          "acrylic qr",
+          "acrylic table sign",
+          "acrylic table signs",
+          "qr sign",
+          "qr signs",
+          "qr code sign",
+          "qr code signs",
+          "menu qr",
+          "google review qr",
+          "payment qr",
+        ],
+      ],
     ],
     note: "Welcome signs, seating charts, menus, table numbers, memorial signs, and more for weddings, Jaggo, Mehndi, Maiyan, Haldi, Sangeet, birthdays, baby showers, and graduations. Pricing covers the sign. Please supply your own easel or stand. Pickup in Surrey, BC. Shipping or delivery across Canada is available by quote.",
   },
