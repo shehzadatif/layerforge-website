@@ -316,11 +316,6 @@ export const priceListSections: PriceListSection[] = [
         ["uv dtf decal", "uv dtf decals", "75 decals"],
       ],
       [
-        "UV-DTF decals, two-sided",
-        "+$10",
-        ["two sided decals", "double sided decals"],
-      ],
-      [
         "UV-DTF image correction or background removal",
         "+$15",
         ["uv dtf image correction", "uv dtf background removal"],
@@ -610,7 +605,7 @@ export const priceListSections: PriceListSection[] = [
         ],
       ]),
       [
-        "Laser-engraved gifts, including cutting boards, coasters, cake toppers and ornaments",
+        "Laser-engraved gifts, including cutting boards, coasters and ornaments",
         "From $15",
         [
           "laser engraved gift",
@@ -623,8 +618,6 @@ export const priceListSections: PriceListSection[] = [
           "engraved coasters",
           "engraved ornament",
           "engraved ornaments",
-          "engraved cake topper",
-          "engraved cake toppers",
         ],
       ],
       [
