@@ -493,6 +493,7 @@ function publishedPriceAnswer(question: string): string | undefined {
   if (["colour changing", "color changing", "heat reveal", "magic mug", "mug gift set", "mug gift sets"].some((term) => includesKeyword(question, term))) {
     return undefined;
   }
+  if (/\b(?:two|double) sided decals?\b/.test(question)) return undefined;
 
   const asksAboutExtras = /\b(fees?|charges?|cleanup|correction|setup|background removal|extra artwork)\b/.test(question);
   const matchedRows = priceListSections.flatMap(({ id, rows }) =>

@@ -171,10 +171,12 @@ describe("chat assistant topic matching", () => {
     ["How much are Mehndi signs?", ["$35", "$49", "poster only: $25"], ["$5 per sheet"]],
     ["What's the price of a 24 × 36 event sign?", ["$49", "poster only: $25"], ["$35", "$5 per sheet"]],
     ["How much for an acrylic QR code sign?", ["From $25"], ["From $10"]],
-    ["How much for laser-engraved gifts?", ["From $15"], ["Quote per order"]],
+    ["How much for laser-engraved gifts?", ["From $15"], ["Quote per order", "cake topper"]],
     ["What is the price of a 24 x 36 banner?", ["$40"], ["$5 per sheet", "$50"]],
     ["How much for a 2 x 6 ft banner?", ["$70"], ["$40"]],
     ["How much are small custom decals?", ["From $5"], ["From $10"]],
+    ["How much are double-sided decals?", [], ["+$10", "From $5", "From $10"]],
+    ["How much for engraved cake toppers?", [], ["From $15"]],
     ["What's the fee for UV-DTF image correction?", ["+$15"], ["$65"]],
   ])("uses published prices and keeps the price list link: %s", (question, expected, excluded) => {
     const response = answerSiteQuestion(question, catalogue);
