@@ -67,6 +67,7 @@ const productPhotos: Record<string, string> = {
   "Mouse pads": "/images/sublimation/layer-forge-mouse-pad.webp",
   "Custom decals": "/images/catalogue/decals/custom-decals.webp",
   Tumblers: "/images/catalogue/facebook/layer-forge-custom-tumbler.jpg",
+  "Insulated cups": "/images/laser-engraving/examples/engraved-yeti-tumblers.webp",
   "Water bottles": "/images/catalogue/facebook/layer-forge-branded-water-bottle.jpg",
   "Thermos bottles": "/images/catalogue/facebook/layer-forge-engraved-bottle.jpg",
   "Travel bottles": "/images/catalogue/facebook/layer-forge-engraved-bottle.jpg",
