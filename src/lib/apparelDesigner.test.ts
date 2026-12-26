@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   getApparelPrintClass,
   getApparelUnitPriceCents,
+  getProductApparelPrintPricing,
   parseApparelDesignData,
 } from "./apparelDesigner";
 
@@ -82,6 +83,27 @@ describe("apparel designer", () => {
         largeSurchargeCents: 800,
       }),
     ).toBe(4499);
+  });
+
+  it("uses the Gildan T-shirt rates for each front and back print combination", () => {
+    const defaultPricing = { standardSurchargeCents: 200, largeSurchargeCents: 400 };
+    const pricing = getProductApparelPrintPricing("gildan-64000-softstyle-t-shirt", defaultPricing);
+    const small = { ...front, widthIn: 4, heightIn: 4 };
+    const standard = { ...front, widthIn: 10, heightIn: 4 };
+    const unitPrice = (sides: { front: typeof front; back?: typeof front }) =>
+      getApparelUnitPriceCents(
+        1800,
+        200,
+        parseApparelDesignData({ size: "L", colorId: "black", quality: "Standard", sides }),
+        pricing,
+      );
+
+    expect(unitPrice({ front: small })).toBe(1800);
+    expect(unitPrice({ front: standard })).toBe(2000);
+    expect(unitPrice({ front })).toBe(2000);
+    expect(unitPrice({ front: small, back: front })).toBe(2200);
+    expect(unitPrice({ front, back: front })).toBe(2400);
+    expect(getProductApparelPrintPricing("another-product", defaultPricing)).toEqual(defaultPricing);
   });
 
   it("rejects invalid sizes and untrusted artwork paths", () => {

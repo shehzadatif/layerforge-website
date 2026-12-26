@@ -33,10 +33,16 @@ import { priceListSections as sections } from "../lib/priceList";
               </tr>
             </thead>
             <tbody>
-              {rows.map(([item, price]) => (
+              {rows.map(([item, price, , displayAsSentence]) => (
                 <tr>
-                  <th scope="row" class="border border-slate-200 px-3 py-2 align-top font-normal text-slate-800">{item}</th>
-                  <td class="border border-slate-200 px-3 py-2 align-top font-bold tabular-nums text-slate-950">{price}</td>
+                  {displayAsSentence ? (
+                    <td colspan="2" class="border border-slate-200 px-3 py-2 text-slate-800">{item} {price}</td>
+                  ) : (
+                    <>
+                      <th scope="row" class="border border-slate-200 px-3 py-2 align-top font-normal text-slate-800">{item}</th>
+                      <td class="border border-slate-200 px-3 py-2 align-top font-bold tabular-nums text-slate-950">{price}</td>
+                    </>
+                  )}
                 </tr>
               ))}
             </tbody>
