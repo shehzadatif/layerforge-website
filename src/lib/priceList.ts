@@ -8,6 +8,7 @@ type PriceListRow = readonly [
   item: string,
   price: string,
   aliases?: readonly string[],
+  displayAsSentence?: true,
 ];
 
 interface PriceListSection {
@@ -499,9 +500,10 @@ export const priceListSections: PriceListSection[] = [
         ["3d printing", "3d print", "3d prints"],
       ],
       [
-        "Tool and battery holders for DeWalt, Milwaukee, Makita, Bosch and Ridgid",
-        "Starting at $5 to $6 each",
+        "Tool and battery holders",
+        "from $6. See the Shop for prices by model.",
         ["tool holder", "tool holders", "battery holder", "battery holders"],
+        true,
       ],
       [
         "Battery caddies and multi-slot holders",

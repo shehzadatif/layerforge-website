@@ -497,11 +497,13 @@ function publishedPriceAnswer(question: string): string | undefined {
 
   const asksAboutExtras = /\b(fees?|charges?|cleanup|correction|setup|background removal|extra artwork)\b/.test(question);
   const matchedRows = priceListSections.flatMap(({ id, rows }) =>
-    rows.flatMap(([item, price, aliases]) => {
+    rows.flatMap(([item, price, aliases, displayAsSentence]) => {
       if (asksAboutExtras && !price.startsWith("+")) return [];
       const matchingAliases = aliases?.filter((alias) => includesKeyword(question, alias));
       if (!matchingAliases?.length) return [];
-      return [{ item: id === "canvas" ? `Canvas print, ${item}` : item, price, aliases: matchingAliases }];
+      const label = id === "canvas" ? `Canvas print, ${item}` : item;
+      const text = displayAsSentence ? `${label} ${price}` : `${label}: ${price}.`;
+      return [{ text, aliases: matchingAliases }];
     }),
   );
 
@@ -513,7 +515,7 @@ function publishedPriceAnswer(question: string): string | undefined {
   const prices = matchedRows.filter(({ aliases }) => aliases.some((alias) => bestAliases.has(alias)));
   if (!prices.length) return undefined;
 
-  const entries = prices.map(({ item, price }) => `${item}: ${price}.`);
+  const entries = prices.map(({ text }) => text);
   return `Here’s what’s listed in Canadian dollars, before applicable taxes. ${entries.join(" ")}`;
 }
 

@@ -175,6 +175,7 @@ describe("chat assistant topic matching", () => {
     ["What is the price of a 24 x 36 banner?", ["$40"], ["$5 per sheet", "$50"]],
     ["How much for a 2 x 6 ft banner?", ["$70"], ["$40"]],
     ["How much are small custom decals?", ["From $5"], ["From $10"]],
+    ["How much are battery holders?", ["Tool and battery holders from $6. See the Shop for prices by model."], ["$5 to $6"]],
     ["How much are double-sided decals?", [], ["+$10", "From $5", "From $10"]],
     ["How much for engraved cake toppers?", [], ["From $15"]],
     ["What's the fee for UV-DTF image correction?", ["+$15"], ["$65"]],
