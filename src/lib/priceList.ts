@@ -25,44 +25,43 @@ const posterSizes = [
   { width: 24, height: 36, price: "$25" },
 ];
 
+const tshirtAliases = ["t shirt", "t shirts", "tshirt", "tshirts", "tee", "tees", "shirt", "shirts"];
+const frontTshirtAliases = [...tshirtAliases, "front only t shirt", "front print t shirt", "t shirt front only"];
+const twoSidedTshirtAliases = [
+  ...tshirtAliases,
+  "front and back t shirt",
+  "t shirt front and back",
+  "shirt front and back",
+  "double sided t shirt",
+];
+
 export const priceListSections: PriceListSection[] = [
   {
     id: "apparel",
     title: "Apparel printing",
     rows: [
       [
-        "T-shirt, front print",
-        "$20 each",
-        [
-          "t shirt",
-          "t shirts",
-          "tshirt",
-          "tshirts",
-          "tee",
-          "tees",
-          "shirt",
-          "shirts",
-          "front only t shirt",
-          "front print t shirt",
-          "t shirt front only",
-        ],
+        "T-shirt, small front logo",
+        "$18 each",
+        [...frontTshirtAliases, "t shirt with small front logo", "t shirt front small logo"],
       ],
       [
-        "T-shirt, front and back print",
-        "$25 each",
+        "T-shirt, large front logo",
+        "$20 each",
+        [...frontTshirtAliases, "t shirt with large front logo", "t shirt front big logo"],
+      ],
+      [
+        "T-shirt, small front and large back logos",
+        "$22 each",
+        [...twoSidedTshirtAliases, "t shirt with small front and large back logos"],
+      ],
+      [
+        "T-shirt, large front and back logos",
+        "$24 each",
         [
-          "t shirt",
-          "t shirts",
-          "tshirt",
-          "tshirts",
-          "tee",
-          "tees",
-          "shirt",
-          "shirts",
-          "front and back t shirt",
-          "t shirt front and back",
-          "shirt front and back",
-          "double sided t shirt",
+          ...twoSidedTshirtAliases,
+          "t shirt with large front and back logos",
+          "t shirt front and back big logo",
         ],
       ],
       [

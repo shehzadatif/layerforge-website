@@ -156,8 +156,9 @@ describe("chat assistant topic matching", () => {
   it.each([
     ["How much does a mug cost?", ["$10 each", "$8 each"], []],
     ["How much for 50 ceramic mugs?", ["50 or more: $8 each"], []],
-    ["What's the price of a T-shirt?", ["front print: $20 each", "front and back print: $25 each"], ["$18 each"]],
-    ["What does a T-shirt front and back cost?", ["$25 each"], ["$20 each"]],
+    ["What's the price of a T-shirt?", ["small front logo: $18 each", "large front logo: $20 each", "large back logos: $22 each", "large front and back logos: $24 each"], ["Business or team"]],
+    ["What does a T-shirt front and back cost?", ["$22 each", "$24 each"], ["$20 each", "$18 each"]],
+    ["How much is a T-shirt with small front and large back logos?", ["$22 each"], ["$18 each", "$20 each", "$24 each"]],
     ["How much for a travel mug?", ["Travel mug: Quote based on quantity and design"], ["$10 each"]],
     ["How much for a colour-changing mug?", [], ["$10 each", "Travel mug"]],
     ["What's the price of a mousepad?", ["$10 each", "$7 each"], []],

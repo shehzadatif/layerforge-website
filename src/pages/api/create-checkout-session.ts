@@ -34,6 +34,7 @@ import { getApparelPrintPricingConfig } from "../../lib/apparelPrintPricingServe
 import {
   ApparelDesignValidationError,
   getApparelUnitPriceCents,
+  getProductApparelPrintPricing,
   parseApparelDesignData,
   type ApparelDesignData,
 } from "../../lib/apparelDesigner";
@@ -79,6 +80,7 @@ interface ProductVariantRecord {
 
 interface ProductRecord {
   id: string;
+  slug: string;
   name: string;
   price: number | string | null;
   sale_price: number | string | null;
@@ -248,6 +250,7 @@ async function buildTrustedItems(
       `
       id,
       name,
+      slug,
       price,
       sale_price,
       status,
@@ -451,7 +454,7 @@ async function buildTrustedItems(
           standardUnitPriceCents,
           Math.round(backPrintPrice * 100),
           designData,
-          apparelPrintPricing,
+          getProductApparelPrintPricing(product.slug, apparelPrintPricing),
         )
       : standardUnitPriceCents;
 

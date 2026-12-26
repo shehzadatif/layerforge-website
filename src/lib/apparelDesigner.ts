@@ -19,6 +19,16 @@ export const DEFAULT_APPAREL_PRINT_PRICING: ApparelPrintPricingConfig = {
   largeSurchargeCents: 800,
 };
 
+export function getProductApparelPrintPricing(
+  slug: string,
+  pricing: ApparelPrintPricingConfig,
+): ApparelPrintPricingConfig {
+  if (slug === "gildan-64000-softstyle-t-shirt") {
+    return { standardSurchargeCents: 200, largeSurchargeCents: 200 };
+  }
+  return pricing;
+}
+
 export const APPAREL_PRINT_CLASS_DETAILS: Record<
   ApparelPrintClass,
   { label: string; description: string }

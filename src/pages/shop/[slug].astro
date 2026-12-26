@@ -8,6 +8,7 @@ import ProductVariantSelector from "../../features/shop/components/ProductConfig
 import ApparelDesigner from "../../features/shop/components/ApparelDesigner/ApparelDesigner";
 import { getBulkDiscountConfig } from "../../lib/bulkDiscountServer";
 import { getApparelPrintPricingConfig } from "../../lib/apparelPrintPricingServer";
+import { getProductApparelPrintPricing } from "../../lib/apparelDesigner";
 import {
   buildProductStructuredData,
   serializeJsonLd,
@@ -157,7 +158,7 @@ const categoryPath = [parentCategory?.name, product.categories?.name]
               client:load
               product={storefrontProduct}
               bulkDiscountConfig={bulkDiscountConfig}
-              printPricing={apparelPrintPricing}
+              printPricing={getProductApparelPrintPricing(product.slug, apparelPrintPricing)}
               blankShirtImages={productImageUrls}
             />
           ) : (
