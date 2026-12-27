@@ -1,3 +1,7 @@
+---
+import { drawingPrintingHref, drawingPrintingSheetRates } from "../../lib/drawingPrinting";
+---
+
 <section class="relative isolate min-h-[720px] overflow-hidden bg-slate-950 text-white">
   <img src="/images/home/layer-forge-hero.webp" alt="Examples of custom products made by Layer Forge Canada" fetchpriority="high" class="absolute inset-0 h-full w-full object-cover object-[68%_center] sm:object-center lg:object-right" />
   <div class="absolute inset-0 bg-gradient-to-r from-black via-black/90 to-black/15"></div>
@@ -13,6 +17,13 @@
       <div class="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
         <a href="/what-we-make" class="inline-flex items-center justify-center rounded-xl bg-yellow-400 px-8 py-4 text-lg font-bold text-slate-950 transition hover:-translate-y-0.5 hover:bg-yellow-300">Browse Custom Products <span class="ml-2" aria-hidden="true">→</span></a>
         <a href="/contact" class="inline-flex items-center justify-center rounded-xl border border-white/40 bg-white/10 px-8 py-4 text-lg font-semibold text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/20">Discuss Your Project</a>
+      </div>
+      <div class="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm font-semibold sm:text-base">
+        <a href={drawingPrintingHref} class="leading-6 text-slate-100 transition hover:text-yellow-400">
+          <span class="block">24 × 36 in plan printing</span>
+          <span class="block font-bold text-yellow-400">{drawingPrintingSheetRates.blackAndWhite} B&amp;W · {drawingPrintingSheetRates.colour} colour</span>
+        </a>
+        <a href="#event-signs" class="text-yellow-400 underline underline-offset-4 transition hover:text-yellow-300">Birthday &amp; wedding signs</a>
       </div>
       <div class="mt-14 border-t border-white/20 pt-7">
         <p class="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-slate-400">How we can help</p>
