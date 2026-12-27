@@ -37,9 +37,19 @@ const capabilities = [
       <p class="mt-6 text-lg leading-8 text-slate-600">Choose the type of service that fits your project, or simply tell us what you want made and we’ll help you choose.</p>
     </div>
     <div class="mt-8 grid gap-4 sm:grid-cols-2">
-      <a href={drawingPrintingHref} class="block rounded-2xl border border-yellow-200 bg-yellow-50 p-6 transition hover:border-yellow-500">
-        <h3 class="text-xl font-bold text-slate-950">{drawingPrintingName} <span aria-hidden="true">→</span></h3>
-        <p class="mt-2 text-slate-700">{drawingPrintingDescription}</p>
+      <a href={drawingPrintingHref} class="grid items-center gap-4 rounded-2xl border border-yellow-200 bg-yellow-50 p-6 transition hover:border-yellow-500 min-[360px]:grid-cols-[minmax(0,1fr)_6rem] md:grid-cols-[minmax(0,1fr)_8rem] xl:grid-cols-[minmax(0,1fr)_11rem]">
+        <div>
+          <h3 class="text-xl font-bold text-slate-950">{drawingPrintingName} <span aria-hidden="true">→</span></h3>
+          <p class="mt-2 text-slate-700">{drawingPrintingDescription}</p>
+        </div>
+        <img
+          src="/images/home/arch-d-plan-printing-sample.webp"
+          alt="Sample ARCH D floor plans and house elevations printed in black and white and colour"
+          width="720"
+          height="540"
+          loading="lazy"
+          class="aspect-[4/3] w-full rounded-lg object-cover"
+        />
       </a>
       <a href="/what-we-make#signs" class="block rounded-2xl border border-yellow-200 bg-yellow-50 p-6 transition hover:border-yellow-500">
         <h3 class="text-xl font-bold text-slate-950">Posters, banners &amp; signs <span aria-hidden="true">→</span></h3>
