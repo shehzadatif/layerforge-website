@@ -1,6 +1,21 @@
 ---
 import { drawingPrintingDescription, drawingPrintingHref, drawingPrintingName } from "../../lib/drawingPrinting";
 
+const eventSignSamples = [
+  {
+    title: "Birthday signs",
+    description: "Welcome guests with a sign personalized with a name, age, or party theme.",
+    image: "/images/home/birthday-sign-sample.webp",
+    alt: "Blue and gold birthday welcome sign on an easel beside balloons",
+  },
+  {
+    title: "Wedding signs",
+    description: "Print matching welcome signs, seating charts, and bar menus for your wedding.",
+    image: "/images/home/wedding-sign-sample.webp",
+    alt: "Cream wedding welcome sign with a sage botanical border on a wooden easel",
+  },
+];
+
 // real-workshop.webp: Snapmaker Official via Unsplash, free under the Unsplash License.
 // https://unsplash.com/photos/3d-printer-with-tools-and-creations-in-workshop-X-Q7NAwnwE0
 const capabilities = [
@@ -28,9 +43,28 @@ const capabilities = [
       </a>
       <a href="/what-we-make#signs" class="block rounded-2xl border border-yellow-200 bg-yellow-50 p-6 transition hover:border-yellow-500">
         <h3 class="text-xl font-bold text-slate-950">Posters, banners &amp; signs <span aria-hidden="true">→</span></h3>
-        <p class="mt-2 text-slate-700">Matte posters, tear-resistant banners, wedding and event signs, and acrylic QR signs.</p>
+        <p class="mt-2 text-slate-700">Matte posters, tear-resistant banners, and acrylic QR signs.</p>
       </a>
     </div>
+    <section id="event-signs" class="mt-14 scroll-mt-8" aria-labelledby="event-signs-heading">
+      <h3 id="event-signs-heading" class="text-3xl font-bold tracking-tight text-slate-950">Birthday &amp; wedding signs</h3>
+      <p class="mt-2 text-slate-600">Choose poster-only or mounted signs. Please supply your own easel or stand. Design mockups shown.</p>
+      <div class="mt-6 grid gap-6 sm:grid-cols-2">
+        {eventSignSamples.map((sample) => (
+          <article class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
+            <img src={sample.image} alt={sample.alt} width="880" height="660" loading="lazy" class="aspect-[4/3] w-full object-cover" />
+            <div class="p-6">
+              <h4 class="text-xl font-bold text-slate-950">{sample.title}</h4>
+              <p class="mt-2 leading-7 text-slate-600">{sample.description}</p>
+              <a href={`/quote/custom-branding-printing?item=${encodeURIComponent(sample.title)}`} class="mt-4 inline-flex font-bold text-slate-950 underline decoration-yellow-500 decoration-2 underline-offset-4">
+                Request a quote for {sample.title.toLowerCase()}
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <a href="/pricing#wedding-signs" class="mt-5 inline-flex font-bold text-slate-950 underline decoration-yellow-500 decoration-2 underline-offset-4">See sign sizes and prices</a>
+    </section>
     <div class="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
       {capabilities.map((capability) => (
         <a href={capability.href} class="group overflow-hidden rounded-3xl border border-slate-200 bg-slate-950 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
