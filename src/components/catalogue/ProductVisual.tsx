@@ -63,6 +63,8 @@ type Props = {
 };
 
 const productPhotos: Record<string, string> = {
+  "Acrylic QR & table signs": "/images/catalogue/acrylic-qr-table-sign.webp",
+  Keychains: "/images/catalogue/engraved-wooden-keychain.webp",
   "Ceramic coffee mugs": "/images/sublimation/ceramic-coffee-mug.webp",
   "Mouse pads": "/images/sublimation/layer-forge-mouse-pad.webp",
   "Custom decals": "/images/catalogue/decals/custom-decals.webp",
@@ -157,15 +159,17 @@ function productIcon(name: string, category: string): LucideIcon {
 export default function ProductVisual({ name, category }: Props) {
   const photo = productPhotos[name];
   const Icon = category === "plans" ? FileText : productIcon(name, category);
+  const isQrSign = name === "Acrylic QR & table signs";
+  const showFullPhoto = isQrSign || name === "Ceramic coffee mugs" || name === "Mouse pads";
 
   return (
-    <div className="relative mb-5 h-32 overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-yellow-50 via-white to-slate-100">
+    <div className={`relative mb-5 overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-yellow-50 via-white to-slate-100 ${isQrSign ? "h-48" : "h-32"}`}>
       {photo ? (
         <img
           src={photo}
-          alt=""
+          alt={isQrSign ? "Layer Forge Canada acrylic table sign with QR codes for reviews and pricing" : ""}
           loading="lazy"
-          className={(name === "Ceramic coffee mugs" || name === "Mouse pads") ? "h-full w-full bg-neutral-950 object-contain" : "h-full w-full object-cover"}
+          className={showFullPhoto ? "h-full w-full bg-neutral-950 object-contain" : "h-full w-full object-cover"}
         />
       ) : (
         <div className="flex h-full items-center justify-center" aria-hidden="true">
