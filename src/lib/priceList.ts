@@ -3,12 +3,12 @@ import {
   drawingPrintingPrices,
   drawingPrintingTurnaround,
 } from "./drawingPrinting";
+import { matteEventFoamBoardPrices, matteEventPosterPrices, posterPrintingPrices } from "./posterPrinting";
 
 type PriceListRow = readonly [
   item: string,
   price: string,
   aliases?: readonly string[],
-  displayAsSentence?: true,
 ];
 
 interface PriceListSection {
@@ -18,12 +18,6 @@ interface PriceListSection {
   note?: string;
   href?: string;
 }
-
-const posterSizes = [
-  { width: 12, height: 18, price: "$10" },
-  { width: 18, height: 24, price: "$15" },
-  { width: 24, height: 36, price: "$25" },
-];
 
 export const priceListSections: PriceListSection[] = [
   {
@@ -500,10 +494,9 @@ export const priceListSections: PriceListSection[] = [
         ["3d printing", "3d print", "3d prints"],
       ],
       [
-        "Tool and battery holders",
-        "from $6. See the Shop for prices by model.",
+        "Tool and battery holders for DeWalt, Milwaukee, Makita, Bosch and Ridgid",
+        "From $5 to $6 each",
         ["tool holder", "tool holders", "battery holder", "battery holders"],
-        true,
       ],
       [
         "Battery caddies and multi-slot holders",
@@ -531,7 +524,7 @@ export const priceListSections: PriceListSection[] = [
         ],
       ],
     ],
-    note: "Bulk discounts vary by item. Selected DeWalt holders are 10% off when you order 10 or more. Send your file or item details for an exact quote.",
+    note: "See the Shop for prices by model. Bulk discounts vary by item. Selected DeWalt holders are 10% off when you order 10 or more. Send your file or item details for an exact quote.",
   },
   {
     id: "drawing-printing",
@@ -544,14 +537,10 @@ export const priceListSections: PriceListSection[] = [
     id: "poster-sign-printing",
     title: "Poster & sign printing",
     rows: [
-      ...posterSizes.map(({ width, height, price }): PriceListRow => [
-        `Poster, ${width} × ${height} in, matte coated paper`,
-        price,
-        printSizeAliases("poster", width, height),
-      ]),
+      ...posterPrintingPrices,
       [
         "Shop signs, menu boards, photo posters and event signs on poster paper",
-        "Same poster prices by size",
+        "Same poster prices by finish and size",
         [
           "shop sign",
           "shop signs",
@@ -572,38 +561,28 @@ export const priceListSections: PriceListSection[] = [
         ],
       ],
     ],
-    note: "Printed on heavyweight matte coated poster paper for rich colour, sharp text and a glare-free finish. Quantity discounts are available on five or more posters. Turnaround is 1–3 business days depending on quantity.",
+    note: "Matte is glare-free, satin gives the best photo quality, and adhesive peel & stick applies directly to smooth surfaces. Ask about bulk pricing for five or more posters. Turnaround is 1–3 business days depending on quantity.",
   },
   {
     id: "wedding-signs",
     title: "Wedding & event signs",
     rows: [
-      [
-        "Wedding or event sign, 18 × 24 in, mounted on foam board or corrugated plastic",
-        "$35",
+      ...matteEventFoamBoardPrices.map(({ width, height, price }): PriceListRow => [
+        `Wedding or event sign, ${width} × ${height} in, matte on foam board`,
+        price,
         [
-          ...eventSignAliases(18, 24, "foam board sign"),
-          ...printSizeAliases("corrugated plastic sign", 18, 24),
-          "coro sign",
-          "coro signs",
+          ...eventSignAliases(width, height, "foam board sign"),
+          ...printSizeAliases("mounted wedding sign", width, height),
+          ...printSizeAliases("mounted event sign", width, height),
         ],
-      ],
-      [
-        "Wedding or event sign, 24 × 36 in, mounted on foam board or corrugated plastic",
-        "$49",
-        [
-          ...eventSignAliases(24, 36, "foam board sign"),
-          ...printSizeAliases("corrugated plastic sign", 24, 36),
-          "coro sign",
-          "coro signs",
-        ],
-      ],
-      ...posterSizes.map(({ width, height, price }): PriceListRow => [
-        `Wedding or event sign, ${width} × ${height} in, poster only`,
+      ]),
+      ...matteEventPosterPrices.map(({ width, height, price }): PriceListRow => [
+        `Wedding or event sign, ${width} × ${height} in, matte poster only`,
         price,
         [
           ...eventSignAliases(width, height, "wedding poster"),
           ...printSizeAliases("event poster", width, height),
+          ...printSizeAliases("birthday poster", width, height),
         ],
       ]),
       [
@@ -639,7 +618,7 @@ export const priceListSections: PriceListSection[] = [
         ],
       ],
     ],
-    note: "Welcome signs, seating charts, menus, table numbers, memorial signs, and more for weddings, Jaggo, Mehndi, Maiyan, Haldi, Sangeet, birthdays, baby showers, and graduations. Pricing covers the sign. Please supply your own easel or stand. Pickup in Surrey, BC. Shipping or delivery across Canada is available by quote.",
+    note: "Welcome signs, seating charts, menus, table numbers, memorial signs, and more for weddings, Jaggo, Mehndi, Maiyan, Haldi, Sangeet, birthdays, baby showers, and graduations. See Poster & Sign Printing for other finishes and corrugated plastic mounting. Please supply your own easel or stand. Pickup in Surrey, BC. Shipping or delivery across Canada is available by quote.",
   },
   {
     id: "banner-printing",
@@ -693,7 +672,7 @@ function eventSignAliases(
       "birthday",
       "baby shower",
       "graduation",
-    ].flatMap((event) => [`${event} sign`, `${event} signs`]),
+    ].flatMap((event) => printSizeAliases(`${event} sign`, width, height)),
     "wedding signage",
     "welcome sign",
     "welcome signs",

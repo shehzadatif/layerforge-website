@@ -5,6 +5,7 @@ import {
   drawingPrintingTurnaround,
 } from "./drawingPrinting";
 import { priceListSections } from "./priceList";
+import { getPosterPriceDetails } from "./posterPrinting";
 
 export interface ChatAction {
   label: string;
@@ -496,13 +497,17 @@ function publishedPriceAnswer(question: string): string | undefined {
   if (/\b(?:two|double) sided decals?\b/.test(question)) return undefined;
 
   const asksAboutExtras = /\b(fees?|charges?|cleanup|correction|setup|background removal|extra artwork)\b/.test(question);
+  const introduction = "Here’s what’s listed in Canadian dollars, before applicable taxes.";
+  const posterDetails = asksAboutExtras ? undefined : getPosterPriceDetails(question);
+  if (posterDetails) return `${introduction} ${posterDetails}`;
+
   const matchedRows = priceListSections.flatMap(({ id, rows }) =>
-    rows.flatMap(([item, price, aliases, displayAsSentence]) => {
+    rows.flatMap(([item, price, aliases]) => {
       if (asksAboutExtras && !price.startsWith("+")) return [];
       const matchingAliases = aliases?.filter((alias) => includesKeyword(question, alias));
       if (!matchingAliases?.length) return [];
       const label = id === "canvas" ? `Canvas print, ${item}` : item;
-      const text = displayAsSentence ? `${label} ${price}` : `${label}: ${price}.`;
+      const text = `${label}: ${price}.`;
       return [{ text, aliases: matchingAliases }];
     }),
   );
@@ -516,7 +521,7 @@ function publishedPriceAnswer(question: string): string | undefined {
   if (!prices.length) return undefined;
 
   const entries = prices.map(({ text }) => text);
-  return `Here’s what’s listed in Canadian dollars, before applicable taxes. ${entries.join(" ")}`;
+  return `${introduction} ${entries.join(" ")}`;
 }
 
 export function findChatTopic(question: string): ChatTopic | null {
