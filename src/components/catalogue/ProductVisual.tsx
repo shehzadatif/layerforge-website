@@ -63,6 +63,7 @@ type Props = {
 };
 
 const productPhotos: Record<string, string> = {
+  "A-frame sidewalk sign": "/images/catalogue/a-frame-sidewalk-sign.webp",
   "Acrylic QR & table signs": "/images/catalogue/acrylic-qr-table-sign.webp",
   Keychains: "/images/catalogue/engraved-wooden-keychain.webp",
   "Ceramic coffee mugs": "/images/sublimation/ceramic-coffee-mug.webp",
@@ -160,14 +161,15 @@ export default function ProductVisual({ name, category }: Props) {
   const photo = productPhotos[name];
   const Icon = category === "plans" ? FileText : productIcon(name, category);
   const isQrSign = name === "Acrylic QR & table signs";
-  const showFullPhoto = isQrSign || name === "Ceramic coffee mugs" || name === "Mouse pads";
+  const isAFrameSign = name === "A-frame sidewalk sign";
+  const showFullPhoto = isQrSign || isAFrameSign || name === "Ceramic coffee mugs" || name === "Mouse pads";
 
   return (
-    <div className={`relative mb-5 overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-yellow-50 via-white to-slate-100 ${isQrSign ? "h-48" : "h-32"}`}>
+    <div className={`relative mb-5 overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-yellow-50 via-white to-slate-100 ${isQrSign || isAFrameSign ? "h-48" : "h-32"}`}>
       {photo ? (
         <img
           src={photo}
-          alt={isQrSign ? "Layer Forge Canada acrylic table sign with QR codes for reviews and pricing" : ""}
+          alt={isQrSign ? "Layer Forge Canada acrylic table sign with QR codes for reviews and pricing" : isAFrameSign ? "Layer Forge Canada 24 × 36 in A-frame sidewalk sign outside a storefront" : ""}
           loading="lazy"
           className={showFullPhoto ? "h-full w-full bg-neutral-950 object-contain" : "h-full w-full object-cover"}
         />

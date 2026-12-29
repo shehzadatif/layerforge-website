@@ -4,6 +4,18 @@ const posterSizes = [
   { width: 24, height: 36 },
 ];
 
+export const aFramePrintingPrices = {
+  bundle: [
+    "A-frame sidewalk sign, 24 × 36 in, metal frame and two custom Coroplast posters (front and back)",
+    "$180",
+  ],
+  insert: [
+    "A-frame replacement insert, 24 × 36 in Coroplast poster",
+    "$50 each",
+  ],
+  stand: ["A-frame metal stand only, 24 × 36 in", "$99"],
+} as const;
+
 export const posterMounts = {
   unmounted: "unmounted",
   foamBoard: "mounted on foam board",
@@ -70,6 +82,31 @@ export const posterPrintingPrices = Object.values(posterFinishes).flatMap(
 );
 
 export function getPosterPriceDetails(question: string): string | undefined {
+  if (
+    /\b(?:a frame|aframe|sidewalk signs?|sandwich boards?|sandwich signs?)\b/.test(
+      question,
+    )
+  ) {
+    const size = getRequestedPosterSize(question);
+    if (size && (size.width !== 24 || size.height !== 36)) {
+      return "The listed A-frame size is 24 × 36 in. Ask for a quote for a different size.";
+    }
+    const standOnly =
+      /\b(?:stand|frame) only\b|\b(?:only the|just the) (?:frame|stand)\b|\bwithout (?:posters|inserts)\b/.test(
+        question,
+      );
+    const insert = /\b(?:replacement|inserts?|refills?)\b/.test(question);
+    const bundle = /\b(?:bundle|complete|package)\b/.test(question);
+    const rows = standOnly
+      ? [aFramePrintingPrices.stand]
+      : bundle
+        ? [aFramePrintingPrices.bundle]
+        : insert
+          ? [aFramePrintingPrices.insert]
+          : Object.values(aFramePrintingPrices);
+    return rows.map(([item, price]) => `${item}: ${price}.`).join(" ");
+  }
+
   const asksAboutPoster = /\bposters?\b/.test(question);
   const coroplast = /\b(?:coroplast|corrugated plastic|coro)\b/.test(question);
   const foamBoard = /\b(?:foam ?board|foam ?core)\b/.test(question);
@@ -109,20 +146,12 @@ export function getPosterPriceDetails(question: string): string | undefined {
       : /\bmounted\b/.test(question)
         ? ["foamBoard", "coroplast"]
         : ["unmounted"];
-  const explicitSize = /\b(\d+)\s*x\s*(\d+)\b/.exec(question);
-  const knownSize = posterSizes.find(({ width, height }) =>
-    question.includes(` ${width} ${height} `),
-  );
-  const dimension =
-    explicitSize ??
-    (knownSize
-      ? [null, knownSize.width, knownSize.height]
-      : /\b(\d+)\s+(\d+)\b/.exec(question));
-  const width = Number(dimension?.[1]);
-  const height = Number(dimension?.[2]);
+  const dimension = getRequestedPosterSize(question);
   const details = mounts.flatMap((mount) => {
     const sizes = pricedSizes(finish, mount).filter(
-      (size) => !dimension || (size.width === width && size.height === height),
+      (size) =>
+        !dimension ||
+        (size.width === dimension.width && size.height === dimension.height),
     );
     if (!sizes.length) return [];
     const rates = sizes
@@ -133,4 +162,18 @@ export function getPosterPriceDetails(question: string): string | undefined {
   return (
     details.join(" ") || "That size and finish combination is quoted per order."
   );
+}
+
+function getRequestedPosterSize(question: string) {
+  const explicitSize = /\b(\d+)\s*x\s*(\d+)\b/.exec(question);
+  if (explicitSize)
+    return { width: Number(explicitSize[1]), height: Number(explicitSize[2]) };
+  const knownSize = posterSizes.find(({ width, height }) =>
+    ` ${question} `.includes(` ${width} ${height} `),
+  );
+  if (knownSize) return knownSize;
+  const numericPair = /\b(\d+)\s+(\d+)\b/.exec(question);
+  return numericPair
+    ? { width: Number(numericPair[1]), height: Number(numericPair[2]) }
+    : undefined;
 }

@@ -3,7 +3,7 @@ import {
   drawingPrintingPrices,
   drawingPrintingTurnaround,
 } from "./drawingPrinting";
-import { matteEventFoamBoardPrices, matteEventPosterPrices, posterPrintingPrices } from "./posterPrinting";
+import { aFramePrintingPrices, matteEventFoamBoardPrices, matteEventPosterPrices, posterPrintingPrices } from "./posterPrinting";
 
 type PriceListRow = readonly [
   item: string,
@@ -538,6 +538,7 @@ export const priceListSections: PriceListSection[] = [
     title: "Poster & sign printing",
     rows: [
       ...posterPrintingPrices,
+      ...Object.values(aFramePrintingPrices),
       [
         "Shop signs, menu boards, photo posters and event signs on poster paper",
         "Same poster prices by finish and size",
