@@ -81,6 +81,16 @@ const productPhotos: Record<string, string> = {
   "Plaques & awards": "/images/laser-engraving/engraved-products.webp",
 };
 
+const paperProductPhotos: Record<string, { file: string; alt: string }> = {
+  Flyers: { file: "flyers", alt: "Two colourful matte flyers for a summer market" },
+  "Tri-fold brochures": { file: "brochures", alt: "Open and folded tri-fold brochures with a coastal design" },
+  "Laminated restaurant menus": { file: "menus", alt: "Sample laminated lunch menu showing the front and back" },
+  Postcards: { file: "postcards", alt: "A coastal postcard and its reverse with address lines" },
+  "Greeting cards": { file: "greeting", alt: "Folded thank-you card with blue flowers" },
+  Invitations: { file: "invitations", alt: "Flat floral invitation beside an envelope" },
+  "Table tent cards": { file: "table-tents", alt: "Folded tabletop card advertising today's special" },
+};
+
 function productIcon(name: string, category: string): LucideIcon {
   const item = name.toLowerCase();
 
@@ -158,18 +168,23 @@ function productIcon(name: string, category: string): LucideIcon {
 }
 
 export default function ProductVisual({ name, category }: Props) {
-  const photo = productPhotos[name];
-  const Icon = category === "plans" || category === "paper-printing" ? FileText : productIcon(name, category);
+  const isPaperPrinting = category === "paper-printing";
+  const paperPhoto = paperProductPhotos[name];
+  const photo = paperPhoto
+    ? `/images/catalogue/paper-printing/${paperPhoto.file}.webp`
+    : productPhotos[name];
+  const Icon = category === "plans" || isPaperPrinting ? FileText : productIcon(name, category);
   const isQrSign = name === "Acrylic QR & table signs";
   const isAFrameSign = name === "A-frame sidewalk sign";
   const showFullPhoto = isQrSign || isAFrameSign || name === "Ceramic coffee mugs" || name === "Mouse pads";
+  const frameSize = isPaperPrinting ? "aspect-[4/3]" : isQrSign || isAFrameSign ? "h-48" : "h-32";
 
   return (
-    <div className={`relative mb-5 overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-yellow-50 via-white to-slate-100 ${isQrSign || isAFrameSign ? "h-48" : "h-32"}`}>
+    <div className={`relative mb-5 overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-yellow-50 via-white to-slate-100 ${frameSize}`}>
       {photo ? (
         <img
           src={photo}
-          alt={isQrSign ? "Layer Forge Canada acrylic table sign with QR codes for reviews and pricing" : isAFrameSign ? "Layer Forge Canada 24 × 36 in A-frame sidewalk sign outside a storefront" : ""}
+          alt={paperPhoto?.alt ?? (isQrSign ? "Layer Forge Canada acrylic table sign with QR codes for reviews and pricing" : isAFrameSign ? "Layer Forge Canada 24 × 36 in A-frame sidewalk sign outside a storefront" : "")}
           loading="lazy"
           className={showFullPhoto ? "h-full w-full bg-neutral-950 object-contain" : "h-full w-full object-cover"}
         />
