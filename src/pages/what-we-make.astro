@@ -277,6 +277,7 @@ const initialSearch = Astro.url.searchParams.get("search")?.trim().slice(0, 120)
                 <h3 class="text-2xl font-black text-slate-950 sm:text-3xl">{category.label}</h3>
                 <p class="text-sm font-bold text-slate-500">{categoryItems.length} items</p>
               </div>
+              {category.id === "paper-printing" && <p class="mt-3 text-sm text-slate-600">Design mockups shown.</p>}
               <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {categoryItems.map((item) => {
                   const query = new URLSearchParams({ project: projectTypes[item.category], item: item.name });
