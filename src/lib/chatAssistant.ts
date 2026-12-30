@@ -139,6 +139,8 @@ export const CHAT_TOPICS: ChatTopic[] = [
       "quantity pricing",
       "discount",
       "budget",
+      "fee",
+      "fees",
       "extra charge",
       "extra charges",
       "artwork correction",
@@ -501,13 +503,19 @@ function publishedPriceAnswer(question: string): string | undefined {
   const posterDetails = asksAboutExtras ? undefined : getPosterPriceDetails(question);
   if (posterDetails) return `${introduction} ${posterDetails}`;
 
+  const printQuantity = Number(
+    /\b(\d+)\s+(?:(?:half page|half letter|full page|letter size|restaurant|laminated|tri fold|trifold)\s+)*(?:flyers?|brochures?|menus?|post ?cards?|copies)\b/.exec(question)?.[1],
+  );
   const matchedRows = priceListSections.flatMap(({ id, rows }) =>
-    rows.flatMap(([item, price, aliases]) => {
+    rows.flatMap(([item, price, aliases, quantityPricing]) => {
       if (asksAboutExtras && !price.startsWith("+")) return [];
       const matchingAliases = aliases?.filter((alias) => includesKeyword(question, alias));
       if (!matchingAliases?.length) return [];
       const label = id === "canvas" ? `Canvas print, ${item}` : item;
-      const text = `${label}: ${price}.`;
+      const selectedTier = quantityPricing?.tiers.find(([quantity]) => quantity === printQuantity);
+      const text = quantityPricing && selectedTier
+        ? `${quantityPricing.label}: $${selectedTier[1]} for ${selectedTier[0]} copies.`
+        : `${label}: ${price}.`;
       return [{ text, aliases: matchingAliases }];
     }),
   );

@@ -159,7 +159,7 @@ function productIcon(name: string, category: string): LucideIcon {
 
 export default function ProductVisual({ name, category }: Props) {
   const photo = productPhotos[name];
-  const Icon = category === "plans" ? FileText : productIcon(name, category);
+  const Icon = category === "plans" || category === "paper-printing" ? FileText : productIcon(name, category);
   const isQrSign = name === "Acrylic QR & table signs";
   const isAFrameSign = name === "A-frame sidewalk sign";
   const showFullPhoto = isQrSign || isAFrameSign || name === "Ceramic coffee mugs" || name === "Mouse pads";
