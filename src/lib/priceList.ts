@@ -9,6 +9,10 @@ type PriceListRow = readonly [
   item: string,
   price: string,
   aliases?: readonly string[],
+  quantityPricing?: {
+    label: string;
+    tiers: readonly (readonly [quantity: number, price: number])[];
+  },
 ];
 
 interface PriceListSection {
@@ -17,6 +21,19 @@ interface PriceListSection {
   rows: readonly PriceListRow[];
   note?: string;
   href?: string;
+}
+
+function quantityPriceRow(
+  label: string,
+  aliases: readonly string[],
+  tiers: NonNullable<PriceListRow[3]>["tiers"],
+): PriceListRow {
+  return [
+    `${label}, ${tiers.map(([quantity]) => quantity).join(" / ")} copies`,
+    tiers.map(([, price]) => `$${price}`).join(" / "),
+    aliases,
+    { label, tiers },
+  ];
 }
 
 export const priceListSections: PriceListSection[] = [
@@ -652,6 +669,45 @@ export const priceListSections: PriceListSection[] = [
       ],
     ],
     note: "Printed on tear- and water-resistant matte polypropylene banner media for indoor, window and short-term outdoor use. Grommets are available on request.",
+  },
+  {
+    id: "paper-printing",
+    title: "Flyers, brochures, menus & cards",
+    rows: [
+      quantityPriceRow(
+        "Flyers, 5.5 × 8.5 in, double-sided full-colour matte",
+        [...printSizeAliases("flyer", 5.5, 8.5), "half letter flyer", "half letter flyers", "half page flyer", "half page flyers"],
+        [[50, 35], [100, 55], [250, 99], [500, 169]],
+      ),
+      quantityPriceRow(
+        "Flyers, 8.5 × 11 in, double-sided full-colour matte",
+        [...printSizeAliases("flyer", 8.5, 11), "letter size flyer", "letter size flyers", "full page flyer", "full page flyers"],
+        [[50, 45], [100, 65], [250, 125], [500, 199]],
+      ),
+      quantityPriceRow(
+        "Tri-fold brochures, 8.5 × 11 in, double-sided",
+        ["brochure", "brochures", "tri fold brochure", "tri fold brochures", "trifold brochure", "trifold brochures"],
+        [[50, 55], [100, 79], [250, 149]],
+      ),
+      ["Glossy brochure upgrade", "+$10 per 100", ["glossy brochure", "glossy brochures", "glossy tri fold brochure", "glossy tri fold brochures", "glossy upgrade"]],
+      quantityPriceRow(
+        "Restaurant menus, 8.5 × 11 in, double-sided and laminated",
+        ["menu", "menus", "restaurant menu", "restaurant menus", "laminated menu", "laminated menus"],
+        [[10, 59], [25, 119], [50, 199], [100, 349]],
+      ),
+      quantityPriceRow(
+        "Postcards, 4 × 6 in, double-sided",
+        ["postcard", "postcards", "post card", "post cards"],
+        [[50, 35], [100, 55], [250, 99]],
+      ),
+      [
+        "Greeting cards, invitations, certificates and table tent cards",
+        "Quote per order",
+        ["greeting card", "greeting cards", "invitation", "invitations", "certificate", "certificates", "table tent", "table tents", "table tent cards"],
+      ],
+      ["Photo prints up to 13 × 19 in", "Quote per order", ["photo print", "photo prints", "photo printing"]],
+    ],
+    note: "Minimum 50 flyers. Send print-ready artwork at 300 DPI or higher. Design help costs extra. After artwork approval, allow 1–2 business days for small orders and 3–5 business days for larger orders.",
   },
 ];
 
